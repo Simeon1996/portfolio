@@ -8,7 +8,7 @@ import ThemeToggle from './ThemeToggle'
 import { PROJECT_DETAILS } from '@/lib/projects'
 import { SERVICES, REVIEW_OFFER, REVIEW_LABEL } from '@/lib/services'
 
-/** Contact form options: the paid review first, then the full services. Module-level so the reference stays stable. */
+/** Contact form options: the free first call first, then the full services. Module-level so the reference stays stable. */
 const CONTACT_OPTIONS = [
   { num: '00', slug: REVIEW_OFFER.slug, title: REVIEW_LABEL, formNote: REVIEW_OFFER.formNote },
   ...SERVICES,

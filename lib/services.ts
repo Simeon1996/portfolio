@@ -160,14 +160,20 @@ export const SERVICES: Service[] = [
 ]
 
 // ─────────────────────────────────────────────────────────────
-// Paid entry offer — a small, fixed-price first step before a project
+// Entry offer — the first call is free; later review sessions are paid
 // ─────────────────────────────────────────────────────────────
+
+/** Price of each review session after the free first call */
+const FOLLOW_UP_PRICE = '€50'
 
 export const REVIEW_OFFER = {
   slug: 'architecture-review',
   title: 'Architecture Review',
-  price: '€50',
+  price: 'Free',
   duration: '60 min',
+  followUpPrice: FOLLOW_UP_PRICE,
+  /** Button text wherever the offer is linked */
+  cta: 'Book a free 60-min call',
   desc: 'One hour on your plan, codebase or stack with someone who has shipped it before. You leave with a straight answer, not a sales pitch.',
   checks: [
     '60-minute video call on your architecture, plan or codebase',
@@ -175,11 +181,11 @@ export const REVIEW_OFFER = {
     'A short written summary of next steps after the call',
   ],
   /** Shown under the contact form when the review is selected */
-  formNote: "I'll reply within 24 hours with time slots and a payment link. The €50 is paid before the call.",
+  formNote: `I'll reply within 24 hours with time slots. Your first call is free; follow-up sessions are ${FOLLOW_UP_PRICE}.`,
 } as const
 
 /** Label used in the contact form dropdown and the inquiry email subject */
-export const REVIEW_LABEL = `${REVIEW_OFFER.title} — ${REVIEW_OFFER.price} · ${REVIEW_OFFER.duration}`
+export const REVIEW_LABEL = `${REVIEW_OFFER.title} — free first call · ${REVIEW_OFFER.duration}`
 
 /** Where "book a review" buttons go: the booking page if configured, else the pre-filled contact form */
 export const REVIEW_HREF = BOOKING_URL || `/?service=${REVIEW_OFFER.slug}#contact`

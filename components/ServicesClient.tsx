@@ -134,7 +134,7 @@ export default function ServicesClient() {
       </header>
 
       {/* ════════════════════════════════════
-          START SMALL — paid architecture review
+          START SMALL — free first architecture call
       ════════════════════════════════════ */}
       <section id={REVIEW_OFFER.slug} aria-labelledby="review-title"
         style={{ padding: `0 ${horizontalPad}px ${isPhone ? 56 : 80}px`, scrollMarginTop: isPhone ? 56 : 60 }}>
@@ -157,14 +157,15 @@ export default function ServicesClient() {
             </div>
           </div>
           <div style={{ textAlign: isCompact ? 'left' : 'center', borderLeft: isCompact ? 'none' : `1px solid ${C.border}`, borderTop: isCompact ? `1px solid ${C.border}` : 'none', paddingTop: isCompact ? 24 : 0, paddingLeft: isCompact ? 0 : 40 }}>
-            <div style={{ fontFamily: mono, fontSize: isPhone ? 44 : 60, fontWeight: 900, color: C.green, lineHeight: 1, textShadow: `0 0 30px rgba(var(--green-rgb),.35)` }}>{REVIEW_OFFER.price}</div>
-            <div style={{ fontFamily: mono, fontSize: 10, fontWeight: 700, letterSpacing: 2.5, color: C.muted, margin: '12px 0 26px', textTransform: 'uppercase' }}>{`${REVIEW_OFFER.duration} · paid upfront · one call`}</div>
+            <div style={{ fontFamily: mono, fontSize: isPhone ? 44 : 60, fontWeight: 900, color: C.green, lineHeight: 1, textShadow: `0 0 30px rgba(var(--green-rgb),.35)` }}>{REVIEW_OFFER.price.toUpperCase()}</div>
+            <div style={{ fontFamily: mono, fontSize: 10, fontWeight: 700, letterSpacing: 2.5, color: C.muted, margin: '12px 0 26px', textTransform: 'uppercase' }}>{`${REVIEW_OFFER.duration} · first call · no payment`}</div>
             <Link href={REVIEW_HREF} {...(REVIEW_IS_EXTERNAL ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               style={{ display: 'inline-block', fontFamily: mono, fontSize: 10, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', textDecoration: 'none', padding: '13px 26px', background: C.green, color: '#00140b', boxShadow: '0 0 18px rgba(var(--green-rgb),.3)', transition: 'box-shadow .2s' }}
               onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.boxShadow = `0 0 34px rgba(var(--green-rgb),.6)`}
               onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.boxShadow = `0 0 18px rgba(var(--green-rgb),.3)`}>
-              Book a review →
+              Book a free call →
             </Link>
+            <div style={{ fontSize: 11, fontWeight: 300, color: C.muted, marginTop: 16 }}>{`Follow-up sessions: ${REVIEW_OFFER.followUpPrice} / ${REVIEW_OFFER.duration}`}</div>
           </div>
         </motion.div>
       </section>
@@ -254,7 +255,7 @@ export default function ServicesClient() {
           <motion.p variants={revealVariant} style={{ fontSize: isPhone ? 11 : 12, fontWeight: 300, color: C.muted, marginTop: 28 }}>
             {'Or start with one hour: '}
             <Link href={REVIEW_HREF} {...(REVIEW_IS_EXTERNAL ? { target: '_blank', rel: 'noopener noreferrer' } : {})} style={{ color: C.green, textDecoration: 'none', borderBottom: `1px solid rgba(var(--green-rgb),.4)`, paddingBottom: 2 }}>
-              {`book the ${REVIEW_OFFER.duration} architecture review for ${REVIEW_OFFER.price} →`}
+              {`book a free ${REVIEW_OFFER.duration} architecture call →`}
             </Link>
           </motion.p>
         </motion.div>
