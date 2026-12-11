@@ -1,8 +1,14 @@
+import { BOOKING_URL } from './config'
+
 export interface Service {
   num: string
   slug: string
   title: string
   timeline: string
+  /** Starting price, e.g. '€3,000'. Shown on /services only when set. */
+  priceFrom?: string
+  /** One-line question used as the headline of the end-of-post call to action */
+  pitch: string
   desc: string
   checks: string[]
   stack: string[]
@@ -17,6 +23,7 @@ export const SERVICES: Service[] = [
   {
     num: '01',
     slug: 'ai-integration',
+    pitch: 'Want this running on your own data?',
     title: 'AI Integration',
     timeline: '1 – 30 days',
     desc: 'LLM pipelines, RAG systems, and intelligent features embedded directly into your product. From proof-of-concept to production-grade infrastructure.',
@@ -36,6 +43,7 @@ export const SERVICES: Service[] = [
   {
     num: '02',
     slug: 'ai-agents',
+    pitch: 'Want an agent like this in your stack?',
     title: 'AI Agents & Automation',
     timeline: '1 – 30 days',
     desc: 'Autonomous, multi-step agents that take real actions — tool-calling, stateful workflows, and MCP integrations into your existing systems, with humans in the loop where it matters.',
@@ -55,6 +63,7 @@ export const SERVICES: Service[] = [
   {
     num: '03',
     slug: 'fine-tuning',
+    pitch: 'Want your own model, in your own VPC?',
     title: 'Fine-Tuning & Self-Hosted Models',
     timeline: '1 – 30 days',
     desc: 'Own your models — fine-tune or distill open-weight LLMs for your domain and run them in your own VPC or on-prem, for lower cost, data privacy, and compliance.',
@@ -74,6 +83,7 @@ export const SERVICES: Service[] = [
   {
     num: '04',
     slug: 'llmops',
+    pitch: "Shipped AI you don't fully trust yet?",
     title: 'LLMOps & Evaluation',
     timeline: '1 – 30 days',
     desc: 'Make the AI you already shipped trustworthy in production — evaluation, tracing, guardrails, and cost/latency control so quality stops being a guess.',
@@ -93,6 +103,7 @@ export const SERVICES: Service[] = [
   {
     num: '05',
     slug: 'full-stack',
+    pitch: 'Need the whole thing built properly?',
     title: 'Full-Stack Development',
     timeline: '1 – 30 days',
     desc: 'End-to-end web applications — schema design, API architecture, and polished interfaces built to hold up under real traffic and real users.',
@@ -111,6 +122,7 @@ export const SERVICES: Service[] = [
   {
     num: '06',
     slug: 'devops',
+    pitch: 'Want infrastructure that stays quiet?',
     title: 'DevOps & Infrastructure',
     timeline: '1 – 30 days',
     desc: 'CI/CD pipelines, containerisation, and cloud deployments. Infrastructure that scales silently and fails gracefully.',
@@ -129,6 +141,7 @@ export const SERVICES: Service[] = [
   {
     num: '07',
     slug: 'data-pipelines',
+    pitch: 'Got data that should be working harder?',
     title: 'Data Pipelines',
     timeline: '1 – 30 days',
     desc: 'ETL workflows, vector databases, and real-time analytics. Raw, messy data transformed into fast, reliable decisions.',
@@ -145,3 +158,60 @@ export const SERVICES: Service[] = [
     imageCaption: 'From raw events to live dashboards — streams, transforms, and stores that stay in sync',
   },
 ]
+
+// ─────────────────────────────────────────────────────────────
+// Paid entry offer — a small, fixed-price first step before a project
+// ─────────────────────────────────────────────────────────────
+
+export const REVIEW_OFFER = {
+  slug: 'architecture-review',
+  title: 'Architecture Review',
+  price: '€50',
+  duration: '60 min',
+  desc: 'One hour on your plan, codebase or stack with someone who has shipped it before. You leave with a straight answer, not a sales pitch.',
+  checks: [
+    '60-minute video call on your architecture, plan or codebase',
+    'A straight call on build, buy, or wait — and what each would cost',
+    'A short written summary of next steps after the call',
+  ],
+  /** Shown under the contact form when the review is selected */
+  formNote: "I'll reply within 24 hours with time slots and a payment link. The €50 is paid before the call.",
+} as const
+
+/** Label used in the contact form dropdown and the inquiry email subject */
+export const REVIEW_LABEL = `${REVIEW_OFFER.title} — ${REVIEW_OFFER.price} · ${REVIEW_OFFER.duration}`
+
+/** Where "book a review" buttons go: the booking page if configured, else the pre-filled contact form */
+export const REVIEW_HREF = BOOKING_URL || `/?service=${REVIEW_OFFER.slug}#contact`
+export const REVIEW_IS_EXTERNAL = BOOKING_URL !== ''
+
+// ─────────────────────────────────────────────────────────────
+// Blog post → service matching for the end-of-post call to action
+// ─────────────────────────────────────────────────────────────
+
+/** Checked in order; the first rule with a matching tag wins. Tags compare case-insensitively. */
+const TAG_RULES: Array<[slug: Service['slug'], tags: string[]]> = [
+  ['fine-tuning', ['fine-tuning', 'open source', 'sovereignty', 'pytorch', 'deep learning', 'hugging face', 'transformers']],
+  ['ai-integration', ['rag']],
+  ['llmops', ['prompt injection', 'evals', 'evaluation', 'benchmarks', 'mlops']],
+  ['ai-agents', ['agents', 'mcp', 'langgraph']],
+  ['full-stack', ['vibe coding', 'code quality', 'web development', 'websites']],
+  ['devops', ['devops', 'infrastructure', 'terraform', 'iac', 'cloud']],
+  ['data-pipelines', ['data science', 'pandas', 'numpy', 'scikit-learn', 'machine learning']],
+  ['ai-integration', ['langchain', 'multimodal']],
+]
+
+/**
+ * Picks the service a post's call to action should point to.
+ * A post can override the match with `service: <slug>` in its frontmatter,
+ * or `service: general` to show the general review offer only.
+ * Returns undefined when the general offer should be shown.
+ */
+export function serviceForPost(tags: string[], override?: string): Service | undefined {
+  if (override) return SERVICES.find(s => s.slug === override)
+  const lower = tags.map(t => t.toLowerCase())
+  for (const [slug, ruleTags] of TAG_RULES) {
+    if (ruleTags.some(t => lower.includes(t))) return SERVICES.find(s => s.slug === slug)
+  }
+  return undefined
+}

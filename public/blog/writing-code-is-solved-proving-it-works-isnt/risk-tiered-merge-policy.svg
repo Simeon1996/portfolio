@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="rt-title rt-desc">
+  <title id="rt-title">Match the proof to the blast radius</title>
+  <desc id="rt-desc">Three columns of merge rules sorted by what breaks if a change is wrong. Tier one, low blast radius: docs and comments, test-only changes, internal scripts, UI copy; merges automatically when every check is green. Tier two, business logic: pricing and discount rules, API handlers, data transforms, feature logic; needs an evidence pack and a ten-minute human skim. Tier three, money, auth, data and infrastructure: payments and refunds, auth and permissions, database migrations, infrastructure as code; needs human review, a canary rollout and a written rollback plan. Typical time to merge: minutes, the same day, and a planned release respectively. The tier is decided by the file paths a change touches, so an agent can't argue its way into a lower tier.</desc>
+  <defs>
+    <linearGradient id="rt-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <style>
+      .rt-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .rt-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .rt-tier  { font: 700 13px 'Space Mono', monospace; letter-spacing: 1.5px; }
+      .rt-head  { font: 700 22px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .rt-lab   { font: 700 12px 'Space Mono', monospace; fill: #6f93ad; letter-spacing: 1.5px; }
+      .rt-item  { font: 500 16px 'Space Grotesk', sans-serif; fill: #b9d3e6; }
+      .rt-rule  { font: 700 18px 'Space Grotesk', sans-serif; }
+      .rt-foot  { font: 500 13px 'Space Mono', monospace; fill: #5f86a3; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#rt-bg)"/>
+
+  <text class="rt-title" x="700" y="62" text-anchor="middle">Match the Proof to the Blast Radius</text>
+  <text class="rt-sub" x="700" y="94" text-anchor="middle">Sort changes by what breaks if they're wrong, not by who wrote them</text>
+
+  <!-- TIER 1 -->
+  <rect x="60" y="134" width="400" height="530" rx="14" fill="rgba(110,231,183,0.05)" stroke="rgba(110,231,183,0.4)"/>
+  <rect x="60" y="134" width="400" height="6" rx="3" fill="#6ee7b7"/>
+  <text class="rt-tier" x="88" y="178" fill="#6ee7b7">TIER 1</text>
+  <text class="rt-head" x="88" y="210">Low blast radius</text>
+  <text class="rt-lab" x="88" y="256">EXAMPLES</text>
+  <text class="rt-item" x="88" y="290">·  docs and comments</text>
+  <text class="rt-item" x="88" y="322">·  test-only changes</text>
+  <text class="rt-item" x="88" y="354">·  internal scripts</text>
+  <text class="rt-item" x="88" y="386">·  UI copy</text>
+  <line x1="88" y1="440" x2="432" y2="440" stroke="rgba(110,231,183,0.3)"/>
+  <text class="rt-lab" x="88" y="476">WHAT MERGES IT</text>
+  <text class="rt-rule" x="88" y="512" fill="#6ee7b7">Auto-merge when every</text>
+  <text class="rt-rule" x="88" y="538" fill="#6ee7b7">check is green</text>
+  <line x1="88" y1="576" x2="432" y2="576" stroke="rgba(110,231,183,0.3)"/>
+  <text class="rt-lab" x="88" y="610">TYPICAL TIME TO MERGE</text>
+  <text class="rt-item" x="88" y="640" fill="#6ee7b7" style="fill:#6ee7b7">minutes</text>
+
+  <!-- TIER 2 -->
+  <rect x="500" y="134" width="400" height="530" rx="14" fill="rgba(255,193,125,0.05)" stroke="rgba(255,193,125,0.4)"/>
+  <rect x="500" y="134" width="400" height="6" rx="3" fill="#ffc17d"/>
+  <text class="rt-tier" x="528" y="178" fill="#ffc17d">TIER 2</text>
+  <text class="rt-head" x="528" y="210">Business logic</text>
+  <text class="rt-lab" x="528" y="256">EXAMPLES</text>
+  <text class="rt-item" x="528" y="290">·  pricing and discount rules</text>
+  <text class="rt-item" x="528" y="322">·  API handlers</text>
+  <text class="rt-item" x="528" y="354">·  data transforms</text>
+  <text class="rt-item" x="528" y="386">·  feature logic</text>
+  <line x1="528" y1="440" x2="872" y2="440" stroke="rgba(255,193,125,0.3)"/>
+  <text class="rt-lab" x="528" y="476">WHAT MERGES IT</text>
+  <text class="rt-rule" x="528" y="512" fill="#ffc17d">Evidence pack +</text>
+  <text class="rt-rule" x="528" y="538" fill="#ffc17d">10-minute human skim</text>
+  <line x1="528" y1="576" x2="872" y2="576" stroke="rgba(255,193,125,0.3)"/>
+  <text class="rt-lab" x="528" y="610">TYPICAL TIME TO MERGE</text>
+  <text class="rt-item" x="528" y="640" fill="#ffc17d" style="fill:#ffc17d">same day</text>
+
+  <!-- TIER 3 -->
+  <rect x="940" y="134" width="400" height="530" rx="14" fill="rgba(255,106,158,0.05)" stroke="rgba(255,106,158,0.4)"/>
+  <rect x="940" y="134" width="400" height="6" rx="3" fill="#ff6a9e"/>
+  <text class="rt-tier" x="968" y="178" fill="#ff9dbd">TIER 3</text>
+  <text class="rt-head" x="968" y="210">Money, auth, data, infra</text>
+  <text class="rt-lab" x="968" y="256">EXAMPLES</text>
+  <text class="rt-item" x="968" y="290">·  payments and refunds</text>
+  <text class="rt-item" x="968" y="322">·  auth and permissions</text>
+  <text class="rt-item" x="968" y="354">·  database migrations</text>
+  <text class="rt-item" x="968" y="386">·  infrastructure as code</text>
+  <line x1="968" y1="440" x2="1312" y2="440" stroke="rgba(255,106,158,0.3)"/>
+  <text class="rt-lab" x="968" y="476">WHAT MERGES IT</text>
+  <text class="rt-rule" x="968" y="512" fill="#ff9dbd">Human review + canary</text>
+  <text class="rt-rule" x="968" y="538" fill="#ff9dbd">+ written rollback plan</text>
+  <line x1="968" y1="576" x2="1312" y2="576" stroke="rgba(255,106,158,0.3)"/>
+  <text class="rt-lab" x="968" y="610">TYPICAL TIME TO MERGE</text>
+  <text class="rt-item" x="968" y="640" fill="#ff9dbd" style="fill:#ff9dbd">a planned release</text>
+
+  <text class="rt-foot" x="700" y="712" text-anchor="middle">The tier comes from the file paths a change touches, so an agent can't argue its way down a tier.</text>
+</svg>

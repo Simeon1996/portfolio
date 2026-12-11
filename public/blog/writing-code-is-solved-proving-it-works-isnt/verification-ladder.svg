@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="vl-title vl-desc">
+  <title id="vl-title">The Verification Ladder</title>
+  <desc id="vl-desc">A ladder of seven verification rungs, cheapest at the bottom. One, types and lint, catches typos, wrong shapes and dead code. Two, example tests, catch the cases someone thought of. Three, property tests, catch the cases nobody thought of. Four, mutation testing, catches tests that don't actually test. These four form the agent's inner loop, run on every change. Five, integration or real-browser tests, catch parts that don't fit together. Six, a preview deploy with a smoke test, catches config, environment variables and the real platform. Seven, a canary behind a feature flag, catches what only real users trigger. These three form the pipeline's outer loop, owned by CI rather than the agent. Cost and time rise toward the top.</desc>
+  <defs>
+    <linearGradient id="vl-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <marker id="vl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffc17d"/>
+    </marker>
+    <style>
+      .vl-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .vl-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .vl-num   { font: 700 14px 'Space Mono', monospace; }
+      .vl-name  { font: 700 17px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .vl-what  { font: 500 13px 'Space Mono', monospace; fill: #a9c6db; }
+      .vl-br    { font: 700 13px 'Space Mono', monospace; letter-spacing: 1px; }
+      .vl-brs   { font: 500 13px 'Space Mono', monospace; fill: #8fb3cc; }
+      .vl-axis  { font: 700 13px 'Space Mono', monospace; fill: #ffc17d; letter-spacing: 1px; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#vl-bg)"/>
+
+  <text class="vl-title" x="700" y="62" text-anchor="middle">The Verification Ladder</text>
+  <text class="vl-sub" x="700" y="94" text-anchor="middle">Cheap checks on every change. Expensive ones for the changes that earn them.</text>
+
+  <!-- cost axis -->
+  <line x1="110" y1="660" x2="110" y2="190" stroke="#ffc17d" stroke-width="2" marker-end="url(#vl-arrow)"/>
+  <text class="vl-axis" x="92" y="425" text-anchor="middle" transform="rotate(-90 92 425)">COST &amp; TIME</text>
+
+  <!-- rungs: bottom (1) to top (7) -->
+  <g>
+    <rect x="160" y="606" width="900" height="54" rx="9" fill="rgba(110,231,183,0.08)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="vl-num" x="184" y="639" fill="#6ee7b7">1</text>
+    <text class="vl-name" x="212" y="639">Types &amp; lint</text>
+    <text class="vl-what" x="520" y="639">catches: typos, wrong shapes, dead code</text>
+  </g>
+  <g>
+    <rect x="160" y="540" width="900" height="54" rx="9" fill="rgba(110,231,183,0.08)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="vl-num" x="184" y="573" fill="#6ee7b7">2</text>
+    <text class="vl-name" x="212" y="573">Example tests</text>
+    <text class="vl-what" x="520" y="573">catches: the cases someone thought of</text>
+  </g>
+  <g>
+    <rect x="160" y="474" width="900" height="54" rx="9" fill="rgba(110,231,183,0.08)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="vl-num" x="184" y="507" fill="#6ee7b7">3</text>
+    <text class="vl-name" x="212" y="507">Property tests</text>
+    <text class="vl-what" x="520" y="507">catches: the cases nobody thought of</text>
+  </g>
+  <g>
+    <rect x="160" y="408" width="900" height="54" rx="9" fill="rgba(110,231,183,0.08)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="vl-num" x="184" y="441" fill="#6ee7b7">4</text>
+    <text class="vl-name" x="212" y="441">Mutation testing</text>
+    <text class="vl-what" x="520" y="441">catches: tests that don't actually test</text>
+  </g>
+  <g>
+    <rect x="160" y="342" width="900" height="54" rx="9" fill="rgba(78,203,255,0.08)" stroke="rgba(78,203,255,0.45)"/>
+    <text class="vl-num" x="184" y="375" fill="#7ee7f7">5</text>
+    <text class="vl-name" x="212" y="375">Integration / real browser</text>
+    <text class="vl-what" x="520" y="375">catches: parts that don't fit together</text>
+  </g>
+  <g>
+    <rect x="160" y="276" width="900" height="54" rx="9" fill="rgba(78,203,255,0.08)" stroke="rgba(78,203,255,0.45)"/>
+    <text class="vl-num" x="184" y="309" fill="#7ee7f7">6</text>
+    <text class="vl-name" x="212" y="309">Preview deploy + smoke test</text>
+    <text class="vl-what" x="520" y="309">catches: config, env vars, the real platform</text>
+  </g>
+  <g>
+    <rect x="160" y="210" width="900" height="54" rx="9" fill="rgba(255,106,158,0.08)" stroke="rgba(255,106,158,0.45)"/>
+    <text class="vl-num" x="184" y="243" fill="#ff9dbd">7</text>
+    <text class="vl-name" x="212" y="243">Canary behind a flag</text>
+    <text class="vl-what" x="520" y="243">catches: what only real users trigger</text>
+  </g>
+
+  <!-- brackets -->
+  <path d="M1086,410 h14 v250 h-14" fill="none" stroke="#6ee7b7" stroke-width="2"/>
+  <text class="vl-br" x="1116" y="522" fill="#6ee7b7">INNER LOOP</text>
+  <text class="vl-brs" x="1116" y="544">the agent runs these</text>
+  <text class="vl-brs" x="1116" y="562">on every change</text>
+
+  <path d="M1086,212 h14 v184 h-14" fill="none" stroke="#7ee7f7" stroke-width="2"/>
+  <text class="vl-br" x="1116" y="292" fill="#7ee7f7">OUTER LOOP</text>
+  <text class="vl-brs" x="1116" y="314">owned by CI,</text>
+  <text class="vl-brs" x="1116" y="332">not by the agent</text>
+
+  <text class="vl-brs" x="700" y="712" text-anchor="middle">Each rung catches a different kind of bug. Skipping one means trusting the author on that kind.</text>
+</svg>

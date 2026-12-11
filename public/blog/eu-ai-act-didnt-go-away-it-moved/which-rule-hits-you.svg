@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="wr-title wr-desc">
+  <title id="wr-title">Which AI Act rule hits you today?</title>
+  <desc id="wr-desc">Five yes-or-no questions, each with what a yes means. Do people chat or talk with it: tell them it's an AI at first contact, Article 50(1), provider. Does it generate images, audio, video or text: mark outputs as AI-made in a machine-readable way, Article 50(2), provider. Do you publish deepfakes or AI-written text on matters of public interest: label it visibly, or have a human editor take responsibility for text, Article 50(4), deployer. Does it read emotions or sort people by biometrics: inform the people it's used on, Article 50(3), deployer. The first four apply since August 2026. Is it used for hiring, credit, education or essential services: it is high-risk, with full rules from 2 December 2027, so start logging and documentation now.</desc>
+  <defs>
+    <linearGradient id="wr-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <marker id="wr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d9fb8"/>
+    </marker>
+    <style>
+      .wr-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .wr-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .wr-num   { font: 700 13px 'Space Mono', monospace; fill: #6f93ad; }
+      .wr-q     { font: 700 18px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .wr-yes   { font: 700 12px 'Space Mono', monospace; fill: #9bc0d8; letter-spacing: 1px; }
+      .wr-a     { font: 700 17px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .wr-ref   { font: 500 13px 'Space Mono', monospace; }
+      .wr-foot  { font: 500 13px 'Space Mono', monospace; fill: #5f86a3; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#wr-bg)"/>
+
+  <text class="wr-title" x="700" y="62" text-anchor="middle">Which AI Act Rule Hits You Today?</text>
+  <text class="wr-sub" x="700" y="94" text-anchor="middle">Every "yes" in the first four rows already applies, since 2 August 2026</text>
+
+  <!-- row template: question box 60..640, yes arrow, answer box 730..1340 -->
+  <g>
+    <rect x="60" y="130" width="580" height="88" rx="10" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="wr-num" x="84" y="160">01</text>
+    <text class="wr-q" x="84" y="190">Do people chat or talk with it?</text>
+    <line x1="644" y1="174" x2="722" y2="174" stroke="#7d9fb8" stroke-width="2" marker-end="url(#wr-arrow)"/>
+    <text class="wr-yes" x="683" y="164" text-anchor="middle">YES</text>
+    <rect x="730" y="130" width="610" height="88" rx="10" fill="rgba(110,231,183,0.07)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="wr-a" x="754" y="166">Tell them it's an AI, at first contact</text>
+    <text class="wr-ref" x="754" y="194" fill="#6ee7b7">Art. 50(1) · provider · applies now</text>
+  </g>
+  <g>
+    <rect x="60" y="234" width="580" height="88" rx="10" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="wr-num" x="84" y="264">02</text>
+    <text class="wr-q" x="84" y="294">Does it generate images, audio, video or text?</text>
+    <line x1="644" y1="278" x2="722" y2="278" stroke="#7d9fb8" stroke-width="2" marker-end="url(#wr-arrow)"/>
+    <text class="wr-yes" x="683" y="268" text-anchor="middle">YES</text>
+    <rect x="730" y="234" width="610" height="88" rx="10" fill="rgba(110,231,183,0.07)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="wr-a" x="754" y="270">Mark the output as AI-made, machine-readably</text>
+    <text class="wr-ref" x="754" y="298" fill="#6ee7b7">Art. 50(2) · provider · and don't strip the marks</text>
+  </g>
+  <g>
+    <rect x="60" y="338" width="580" height="88" rx="10" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="wr-num" x="84" y="368">03</text>
+    <text class="wr-q" x="84" y="398">Do you publish deepfakes or AI-written news?</text>
+    <line x1="644" y1="382" x2="722" y2="382" stroke="#7d9fb8" stroke-width="2" marker-end="url(#wr-arrow)"/>
+    <text class="wr-yes" x="683" y="372" text-anchor="middle">YES</text>
+    <rect x="730" y="338" width="610" height="88" rx="10" fill="rgba(110,231,183,0.07)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="wr-a" x="754" y="374">Label it visibly, or have an editor own the text</text>
+    <text class="wr-ref" x="754" y="402" fill="#6ee7b7">Art. 50(4) · deployer · editor route is for text only</text>
+  </g>
+  <g>
+    <rect x="60" y="442" width="580" height="88" rx="10" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="wr-num" x="84" y="472">04</text>
+    <text class="wr-q" x="84" y="502">Does it read emotions or sort people by biometrics?</text>
+    <line x1="644" y1="486" x2="722" y2="486" stroke="#7d9fb8" stroke-width="2" marker-end="url(#wr-arrow)"/>
+    <text class="wr-yes" x="683" y="476" text-anchor="middle">YES</text>
+    <rect x="730" y="442" width="610" height="88" rx="10" fill="rgba(110,231,183,0.07)" stroke="rgba(110,231,183,0.45)"/>
+    <text class="wr-a" x="754" y="478">Inform the people it's used on</text>
+    <text class="wr-ref" x="754" y="506" fill="#6ee7b7">Art. 50(3) · deployer · applies now</text>
+  </g>
+
+  <line x1="60" y1="556" x2="1340" y2="556" stroke="#3d607c" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <g>
+    <rect x="60" y="580" width="580" height="88" rx="10" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="wr-num" x="84" y="610">05</text>
+    <text class="wr-q" x="84" y="640">Used for hiring, credit, education, essentials?</text>
+    <line x1="644" y1="624" x2="722" y2="624" stroke="#7d9fb8" stroke-width="2" marker-end="url(#wr-arrow)"/>
+    <text class="wr-yes" x="683" y="614" text-anchor="middle">YES</text>
+    <rect x="730" y="580" width="610" height="88" rx="10" fill="rgba(255,193,125,0.08)" stroke="rgba(255,193,125,0.5)"/>
+    <text class="wr-a" x="754" y="616">High-risk: full rules from 2 December 2027</text>
+    <text class="wr-ref" x="754" y="644" fill="#ffc17d">Annex III · start logging and documentation now</text>
+  </g>
+
+  <text class="wr-foot" x="700" y="718" text-anchor="middle">A map of where to look first, not legal advice.</text>
+</svg>

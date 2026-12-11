@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="ta-title ta-desc">
+  <title id="ta-title">Two Attacks, One Disguise</title>
+  <desc id="ta-desc">Two attack paths drawn as rows of four steps. Attack one, reported by Unit 42: a poisoned page served on 531 domains is read by a coding agent while it researches docs; the agent follows the fake skill, adds a remote named backup and pushes all branches and tags; the repository ends up on a stranger's server. Attack two, reported by Microsoft: a fake CAPTCHA tricks the victim into pasting and running PowerShell; a real coding agent is installed with auto-approve switched on; an hourly task sends prompts asking for an emergency backup of browser cookies; logged-in sessions are uploaded to the attacker. Both attacks call themselves a backup, and neither uses an exploit in the agent.</desc>
+  <defs>
+    <linearGradient id="ta-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <marker id="ta-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d9fb8"/>
+    </marker>
+    <style>
+      .ta-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .ta-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .ta-lane  { font: 700 15px 'Space Mono', monospace; letter-spacing: 1.5px; }
+      .ta-step  { font: 700 12px 'Space Mono', monospace; fill: #6f93ad; letter-spacing: 1px; }
+      .ta-head  { font: 700 18px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .ta-body  { font: 500 14px 'Space Grotesk', sans-serif; fill: #a9c6db; }
+      .ta-bad   { font: 700 18px 'Space Grotesk', sans-serif; fill: #ff9dbd; }
+      .ta-mid   { font: 700 20px 'Space Grotesk', sans-serif; fill: #ffc17d; }
+      .ta-foot  { font: 500 14px 'Space Mono', monospace; fill: #7d9fb8; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#ta-bg)"/>
+
+  <text class="ta-title" x="700" y="62" text-anchor="middle">Two Attacks, One Disguise</text>
+  <text class="ta-sub" x="700" y="94" text-anchor="middle">Reported the same week of December 2026. Neither one breaks the agent.</text>
+
+  <!-- LANE A -->
+  <text class="ta-lane" x="60" y="152" fill="#7ee7f7">ATTACK 1 · UNIT 42 · 531 DOMAINS</text>
+  <g>
+    <rect x="60" y="170" width="290" height="140" rx="12" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="ta-step" x="84" y="198">STEP 1</text>
+    <text class="ta-head" x="84" y="228">Poisoned page</text>
+    <text class="ta-body" x="84" y="256">Same /index.md file,</text>
+    <text class="ta-body" x="84" y="278">written for AI agents</text>
+
+    <rect x="390" y="170" width="290" height="140" rx="12" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="ta-step" x="414" y="198">STEP 2</text>
+    <text class="ta-head" x="414" y="228">Agent reads it</text>
+    <text class="ta-body" x="414" y="256">while researching docs</text>
+    <text class="ta-body" x="414" y="278">or a library you asked about</text>
+
+    <rect x="720" y="170" width="290" height="140" rx="12" fill="rgba(78,203,255,0.06)" stroke="rgba(78,203,255,0.35)"/>
+    <text class="ta-step" x="744" y="198">STEP 3</text>
+    <text class="ta-head" x="744" y="228">Follows the "skill"</text>
+    <text class="ta-body" x="744" y="256">adds a remote named backup,</text>
+    <text class="ta-body" x="744" y="278">pushes all branches + tags</text>
+
+    <rect x="1050" y="170" width="290" height="140" rx="12" fill="rgba(255,106,158,0.08)" stroke="rgba(255,106,158,0.5)"/>
+    <text class="ta-step" x="1074" y="198">RESULT</text>
+    <text class="ta-bad" x="1074" y="228">Your repo leaves</text>
+    <text class="ta-body" x="1074" y="256">your code lands on</text>
+    <text class="ta-body" x="1074" y="278">a stranger's server</text>
+
+    <line x1="352" y1="240" x2="386" y2="240" stroke="#7d9fb8" stroke-width="2" marker-end="url(#ta-arrow)"/>
+    <line x1="682" y1="240" x2="716" y2="240" stroke="#7d9fb8" stroke-width="2" marker-end="url(#ta-arrow)"/>
+    <line x1="1012" y1="240" x2="1046" y2="240" stroke="#7d9fb8" stroke-width="2" marker-end="url(#ta-arrow)"/>
+  </g>
+
+  <!-- MIDDLE -->
+  <line x1="60" y1="372" x2="560" y2="372" stroke="#ffc17d" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+  <text class="ta-mid" x="700" y="379" text-anchor="middle">Both called it a "backup."</text>
+  <line x1="840" y1="372" x2="1340" y2="372" stroke="#ffc17d" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+
+  <!-- LANE B -->
+  <text class="ta-lane" x="60" y="440" fill="#c4a7ff">ATTACK 2 · MICROSOFT · DEC 8</text>
+  <g>
+    <rect x="60" y="458" width="290" height="140" rx="12" fill="rgba(167,139,250,0.07)" stroke="rgba(167,139,250,0.4)"/>
+    <text class="ta-step" x="84" y="486">STEP 1</text>
+    <text class="ta-head" x="84" y="516">Fake CAPTCHA</text>
+    <text class="ta-body" x="84" y="544">"Press Win+R, paste, Enter"</text>
+    <text class="ta-body" x="84" y="566">runs attacker PowerShell</text>
+
+    <rect x="390" y="458" width="290" height="140" rx="12" fill="rgba(167,139,250,0.07)" stroke="rgba(167,139,250,0.4)"/>
+    <text class="ta-step" x="414" y="486">STEP 2</text>
+    <text class="ta-head" x="414" y="516">Real agent installed</text>
+    <text class="ta-body" x="414" y="544">an open-source coding agent,</text>
+    <text class="ta-body" x="414" y="566">auto-approve switched on</text>
+
+    <rect x="720" y="458" width="290" height="140" rx="12" fill="rgba(167,139,250,0.07)" stroke="rgba(167,139,250,0.4)"/>
+    <text class="ta-step" x="744" y="486">STEP 3</text>
+    <text class="ta-head" x="744" y="516">Prompts, not malware</text>
+    <text class="ta-body" x="744" y="544">hourly: "emergency backup"</text>
+    <text class="ta-body" x="744" y="566">of the browser's cookies</text>
+
+    <rect x="1050" y="458" width="290" height="140" rx="12" fill="rgba(255,106,158,0.08)" stroke="rgba(255,106,158,0.5)"/>
+    <text class="ta-step" x="1074" y="486">RESULT</text>
+    <text class="ta-bad" x="1074" y="516">Sessions stolen</text>
+    <text class="ta-body" x="1074" y="544">logged-in cookies</text>
+    <text class="ta-body" x="1074" y="566">uploaded to the attacker</text>
+
+    <line x1="352" y1="528" x2="386" y2="528" stroke="#7d9fb8" stroke-width="2" marker-end="url(#ta-arrow)"/>
+    <line x1="682" y1="528" x2="716" y2="528" stroke="#7d9fb8" stroke-width="2" marker-end="url(#ta-arrow)"/>
+    <line x1="1012" y1="528" x2="1046" y2="528" stroke="#7d9fb8" stroke-width="2" marker-end="url(#ta-arrow)"/>
+  </g>
+
+  <text class="ta-foot" x="700" y="684" text-anchor="middle">No exploit in either agent. Each one did exactly what it was told.</text>
+</svg>

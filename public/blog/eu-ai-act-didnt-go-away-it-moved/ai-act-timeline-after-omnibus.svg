@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="tl-title tl-desc">
+  <title id="tl-title">EU AI Act timeline after the Digital Omnibus</title>
+  <desc id="tl-desc">Timeline from 2025 to 2028. Already applying: banned practices since February 2025, general-purpose AI model rules for model makers since August 2025, the Digital Omnibus in force since 27 July 2026, and the Article 50 transparency rules since 2 August 2026, which were not delayed. A today marker sits at December 2026. Two dashed arrows show what moved: high-risk rules for hiring, credit and education (Annex III) moved from August 2026 to 2 December 2027, and high-risk rules for AI in regulated products (Annex I) moved from August 2027 to 2 August 2028.</desc>
+  <defs>
+    <linearGradient id="tl-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <marker id="tl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffc17d"/>
+    </marker>
+    <style>
+      .tl-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .tl-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .tl-date  { font: 700 13px 'Space Mono', monospace; letter-spacing: 1px; }
+      .tl-head  { font: 700 16px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .tl-chip  { font: 700 11px 'Space Mono', monospace; letter-spacing: 1px; }
+      .tl-year  { font: 500 13px 'Space Mono', monospace; fill: #6f93ad; }
+      .tl-today { font: 700 13px 'Space Mono', monospace; fill: #7ee7f7; letter-spacing: 1px; }
+      .tl-leg   { font: 500 13px 'Space Mono', monospace; fill: #7d9fb8; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#tl-bg)"/>
+
+  <text class="tl-title" x="700" y="62" text-anchor="middle">The AI Act Didn't Go Away. Two Dates Moved.</text>
+  <text class="tl-sub" x="700" y="94" text-anchor="middle">Everything left of "today" already applies, including the transparency rules</text>
+
+  <!-- axis: x = 100 + months_since_jan_2025 * 25 -->
+  <line x1="100" y1="400" x2="1290" y2="400" stroke="#3d607c" stroke-width="2"/>
+  <g class="tl-year" text-anchor="middle">
+    <text x="100" y="430">2025</text>
+    <text x="400" y="430">2026</text>
+    <text x="700" y="430">2027</text>
+    <text x="1000" y="430">2028</text>
+  </g>
+  <g stroke="#3d607c">
+    <line x1="400" y1="394" x2="400" y2="406"/>
+    <line x1="700" y1="394" x2="700" y2="406"/>
+    <line x1="1000" y1="394" x2="1000" y2="406"/>
+  </g>
+
+  <!-- today -->
+  <line x1="675" y1="140" x2="675" y2="660" stroke="#7ee7f7" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <text class="tl-today" x="675" y="684" text-anchor="middle">TODAY · DEC 2026</text>
+
+  <!-- moved arrows -->
+  <path d="M575,392 C 690,336 870,336 975,392" fill="none" stroke="#ffc17d" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#tl-arrow)"/>
+  <circle cx="575" cy="400" r="7" fill="#111f33" stroke="#ffc17d" stroke-width="2"/>
+  <path d="M875,408 C 960,462 1090,462 1175,408" fill="none" stroke="#ffc17d" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#tl-arrow)"/>
+  <circle cx="875" cy="400" r="7" fill="#111f33" stroke="#ffc17d" stroke-width="2"/>
+
+  <!-- ABOVE: Feb 2025 -->
+  <line x1="125" y1="300" x2="125" y2="392" stroke="#6ee7b7" stroke-width="1.5"/>
+  <circle cx="125" cy="400" r="8" fill="#6ee7b7"/>
+  <rect x="20" y="168" width="230" height="132" rx="10" fill="rgba(110,231,183,0.07)" stroke="rgba(110,231,183,0.4)"/>
+  <text class="tl-date" x="40" y="196" fill="#6ee7b7">FEB 2025</text>
+  <text class="tl-head" x="40" y="224">Banned practices</text>
+  <text class="tl-head" x="40" y="246">apply</text>
+  <text class="tl-chip" x="40" y="280" fill="#6ee7b7">APPLIES NOW</text>
+
+  <!-- ABOVE: Omnibus Jul 2026 -->
+  <line x1="550" y1="300" x2="550" y2="392" stroke="#9bc0d8" stroke-width="1.5"/>
+  <circle cx="550" cy="400" r="6" fill="#9bc0d8"/>
+  <rect x="420" y="168" width="230" height="132" rx="10" fill="rgba(155,192,216,0.06)" stroke="rgba(155,192,216,0.35)"/>
+  <text class="tl-date" x="440" y="196" fill="#9bc0d8">27 JUL 2026</text>
+  <text class="tl-head" x="440" y="224">Digital Omnibus</text>
+  <text class="tl-head" x="440" y="246">enters into force</text>
+  <text class="tl-chip" x="440" y="280" fill="#9bc0d8">THE AMENDMENT</text>
+
+  <!-- ABOVE: Dec 2027 -->
+  <line x1="975" y1="300" x2="975" y2="392" stroke="#ffc17d" stroke-width="1.5"/>
+  <circle cx="975" cy="400" r="8" fill="#ffc17d"/>
+  <rect x="860" y="168" width="250" height="132" rx="10" fill="rgba(255,193,125,0.07)" stroke="rgba(255,193,125,0.45)"/>
+  <text class="tl-date" x="880" y="196" fill="#ffc17d">2 DEC 2027</text>
+  <text class="tl-head" x="880" y="224">High-risk: hiring, credit,</text>
+  <text class="tl-head" x="880" y="246">education (Annex III)</text>
+  <text class="tl-chip" x="880" y="280" fill="#ffc17d">MOVED FROM AUG 2026</text>
+
+  <!-- BELOW: Aug 2025 -->
+  <line x1="275" y1="408" x2="275" y2="490" stroke="#6ee7b7" stroke-width="1.5"/>
+  <circle cx="275" cy="400" r="8" fill="#6ee7b7"/>
+  <rect x="160" y="490" width="240" height="132" rx="10" fill="rgba(110,231,183,0.07)" stroke="rgba(110,231,183,0.4)"/>
+  <text class="tl-date" x="180" y="518" fill="#6ee7b7">AUG 2025</text>
+  <text class="tl-head" x="180" y="546">General-purpose model</text>
+  <text class="tl-head" x="180" y="568">rules (model makers)</text>
+  <text class="tl-chip" x="180" y="602" fill="#6ee7b7">APPLIES NOW</text>
+
+  <!-- BELOW: Aug 2026 Art. 50 -->
+  <line x1="575" y1="408" x2="560" y2="490" stroke="#6ee7b7" stroke-width="1.5"/>
+  <circle cx="575" cy="400" r="4" fill="#6ee7b7"/>
+  <rect x="425" y="490" width="235" height="132" rx="10" fill="rgba(110,231,183,0.1)" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text class="tl-date" x="445" y="518" fill="#6ee7b7">2 AUG 2026</text>
+  <text class="tl-head" x="445" y="546">Transparency rules</text>
+  <text class="tl-head" x="445" y="568">(Article 50)</text>
+  <text class="tl-chip" x="445" y="602" fill="#6ee7b7">APPLIES NOW · NOT DELAYED</text>
+
+  <!-- BELOW: Aug 2028 -->
+  <line x1="1175" y1="408" x2="1175" y2="490" stroke="#ffc17d" stroke-width="1.5"/>
+  <circle cx="1175" cy="400" r="8" fill="#ffc17d"/>
+  <rect x="1050" y="490" width="250" height="132" rx="10" fill="rgba(255,193,125,0.07)" stroke="rgba(255,193,125,0.45)"/>
+  <text class="tl-date" x="1070" y="518" fill="#ffc17d">2 AUG 2028</text>
+  <text class="tl-head" x="1070" y="546">High-risk in regulated</text>
+  <text class="tl-head" x="1070" y="568">products (Annex I)</text>
+  <text class="tl-chip" x="1070" y="602" fill="#ffc17d">MOVED FROM AUG 2027</text>
+
+  <text class="tl-leg" x="700" y="730" text-anchor="middle">● green: applies now   ○ hollow: original date   - - → moved by the Digital Omnibus</text>
+</svg>

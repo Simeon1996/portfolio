@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="hn-title hn-desc">
+  <title id="hn-title">Harvest Now, Decrypt Later</title>
+  <desc id="hn-desc">Timeline from 2026 to 2036 showing four kinds of data recorded by an attacker today, each drawn as a bar as long as the data must stay secret. A dashed vertical line marks an unknown future date when the math breaks. A login session token and monthly invoice data expire before the line and stay safe. Customer contracts and health or identity records are still sensitive after the line, so the part of their bars past the line is red: readable by whoever recorded them.</desc>
+  <defs>
+    <linearGradient id="hn-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <linearGradient id="hn-safe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4ecbff"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <linearGradient id="hn-risk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6a9e"/>
+      <stop offset="100%" stop-color="#ffc17d"/>
+    </linearGradient>
+    <marker id="hn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffc17d"/>
+    </marker>
+    <style>
+      .hn-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .hn-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .hn-row   { font: 700 18px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .hn-life  { font: 500 13px 'Space Mono', monospace; fill: #8fb3cc; }
+      .hn-ok    { font: 700 14px 'Space Grotesk', sans-serif; fill: #6ee7b7; }
+      .hn-bad   { font: 700 14px 'Space Grotesk', sans-serif; fill: #ff9dbd; }
+      .hn-break { font: 700 15px 'Space Grotesk', sans-serif; fill: #ff9dbd; letter-spacing: 1px; }
+      .hn-tick  { font: 500 13px 'Space Mono', monospace; fill: #6f93ad; }
+      .hn-rec   { font: 700 13px 'Space Mono', monospace; fill: #7ee7f7; }
+      .hn-foot  { font: 500 13px 'Space Mono', monospace; fill: #5f86a3; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#hn-bg)"/>
+
+  <text class="hn-title" x="700" y="62" text-anchor="middle">Harvest Now, Decrypt Later</text>
+  <text class="hn-sub" x="700" y="94" text-anchor="middle">Traffic recorded today becomes readable on the day the math breaks</text>
+
+  <!-- recorded-today marker -->
+  <line x1="330" y1="168" x2="330" y2="612" stroke="#7ee7f7" stroke-width="2"/>
+  <circle cx="330" cy="168" r="6" fill="#7ee7f7"/>
+  <text class="hn-rec" x="342" y="160">RECORDED TODAY</text>
+
+  <!-- the break -->
+  <line x1="820" y1="150" x2="820" y2="612" stroke="#ff6a9e" stroke-width="2" stroke-dasharray="8 7"/>
+  <text class="hn-break" x="832" y="150">THE MATH BREAKS</text>
+  <text class="hn-life" x="832" y="172">date unknown</text>
+
+  <!-- row 1: session token -->
+  <text class="hn-row" x="60" y="236">Login session token</text>
+  <text class="hn-life" x="60" y="258">secret for: hours</text>
+  <rect x="330" y="228" width="10" height="28" rx="4" fill="url(#hn-safe)"/>
+  <text class="hn-ok" x="356" y="248">expired long before the break: safe</text>
+
+  <!-- row 2: invoice data -->
+  <text class="hn-row" x="60" y="336">Monthly invoice data</text>
+  <text class="hn-life" x="60" y="358">secret for: ~3 years</text>
+  <rect x="330" y="328" width="294" height="28" rx="6" fill="url(#hn-safe)"/>
+  <text class="hn-ok" x="640" y="348">expires first: safe</text>
+
+  <!-- row 3: contracts -->
+  <text class="hn-row" x="60" y="436">Customer contracts</text>
+  <text class="hn-life" x="60" y="458">secret for: ~7 years</text>
+  <rect x="330" y="428" width="490" height="28" rx="6" fill="url(#hn-safe)"/>
+  <rect x="820" y="428" width="196" height="28" rx="6" fill="url(#hn-risk)"/>
+  <text class="hn-bad" x="1032" y="448">readable for ~2 years</text>
+
+  <!-- row 4: health / identity -->
+  <text class="hn-row" x="60" y="536">Health &amp; identity records</text>
+  <text class="hn-life" x="60" y="558">secret for: 25+ years</text>
+  <rect x="330" y="528" width="490" height="28" rx="6" fill="url(#hn-safe)"/>
+  <rect x="820" y="528" width="462" height="28" rx="6" fill="url(#hn-risk)"/>
+  <line x1="1282" y1="542" x2="1316" y2="542" stroke="#ffc17d" stroke-width="3" marker-end="url(#hn-arrow)"/>
+  <text class="hn-bad" x="1032" y="512">readable for decades</text>
+
+  <!-- axis -->
+  <line x1="330" y1="612" x2="1310" y2="612" stroke="#3d607c" stroke-width="1.5"/>
+  <g class="hn-tick" text-anchor="middle">
+    <line x1="330" y1="612" x2="330" y2="620" stroke="#3d607c"/><text x="330" y="642">2026</text>
+    <line x1="526" y1="612" x2="526" y2="620" stroke="#3d607c"/><text x="526" y="642">2028</text>
+    <line x1="722" y1="612" x2="722" y2="620" stroke="#3d607c"/><text x="722" y="642">2030</text>
+    <line x1="918" y1="612" x2="918" y2="620" stroke="#3d607c"/><text x="918" y="642">2032</text>
+    <line x1="1114" y1="612" x2="1114" y2="620" stroke="#3d607c"/><text x="1114" y="642">2034</text>
+    <line x1="1310" y1="612" x2="1310" y2="620" stroke="#3d607c"/><text x="1310" y="642">2036</text>
+  </g>
+
+  <text class="hn-foot" x="700" y="708" text-anchor="middle">Illustrative dates. Nobody knows when the break comes, which is exactly why long-lived data moves first.</text>
+</svg>

@@ -8,6 +8,8 @@ import rehypeHighlight from 'rehype-highlight'
 import rehypeSlug from 'rehype-slug'
 import CodeBlock from '@/components/CodeBlock'
 import { SITE_URL } from '@/lib/config'
+import { serviceForPost } from '@/lib/services'
+import PostCTA from '@/components/PostCTA'
 
 interface Props { params: { slug: string } }
 
@@ -91,7 +93,7 @@ export default function PostPage({ params }: Props) {
             <span style={{ color: 'var(--blog-accent)' }}>{post.readingTime} min read</span>
           </div>
         </div>
-        <article className="prose" style={{ maxWidth: 760, margin: '0 auto', padding: '0 clamp(16px,4vw,48px) clamp(80px,10vw,120px)' }}>
+        <article className="prose" style={{ maxWidth: 760, margin: '0 auto', padding: '0 clamp(16px,4vw,48px) clamp(48px,7vw,72px)' }}>
           <MDXRemote
             source={post.content}
             components={{ pre: CodeBlock }}
@@ -103,6 +105,9 @@ export default function PostPage({ params }: Props) {
             }}
           />
         </article>
+        <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 clamp(16px,4vw,48px) clamp(64px,9vw,104px)' }}>
+          <PostCTA service={post.service === 'general' ? undefined : serviceForPost(post.tags, post.service)} />
+        </div>
         <div style={{ borderTop: '1px solid var(--blog-border)', padding: 'clamp(28px,6vw,48px) clamp(16px,4vw,48px)', textAlign: 'center' }}>
           <Link href="/blog" style={{ fontSize: 11, letterSpacing: 3, color: 'var(--blog-accent)', textDecoration: 'none', borderBottom: '1px solid var(--blog-accent)', paddingBottom: 4 }}>← BACK TO ALL POSTS</Link>
         </div>

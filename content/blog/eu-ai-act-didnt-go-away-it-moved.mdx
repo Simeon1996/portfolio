@@ -1,0 +1,205 @@
+---
+title: "The EU AI Act Didn't Go Away. It Moved."
+date: 2026-12-11
+excerpt: "The Digital Omnibus pushed the AI Act's high-risk rules to December 2027, and a lot of teams heard 'delayed' as 'nothing applies yet.' Wrong. The transparency rules for chatbots, generated images and deepfakes have applied since August 2026. Here's what binds you today, in plain language, with code."
+tags: ["AI", "Regulation", "EU AI Act", "Compliance", "Engineering"]
+service: llmops
+published: true
+---
+
+# The EU AI Act Didn't Go Away. It Moved.
+
+"Relax, the AI Act got delayed."
+
+If you build anything with AI in Europe, someone has probably told you this in the last six months. It's half true. The other half, the part that isn't delayed, covers most everyday products: the chatbot on your website, the images your app generates, the summaries your tool publishes automatically.
+
+This post sorts out what moved, what didn't, and what to build. The usual caveat: I'm an engineer, not a lawyer, so this is a map rather than legal advice. But it's the map most teams I talk to are missing.
+
+---
+
+## What the Omnibus Actually Moved
+
+The Digital Omnibus on AI is a package of amendments that [entered into force on 27 July 2026](https://www.technology.org/2026/10/13/eu-ai-act-deadlines-after-the-digital-omnibus-what-applies-from-december-2026-to-august-2028/), six days before the original high-risk deadline. Two dates moved:
+
+- **High-risk AI used in sensitive areas** (the Annex III list: hiring and HR, credit scoring, education, access to essential services and similar) moved from 2 August 2026 to **2 December 2027**.
+- **High-risk AI built into regulated products** (Annex I: things like machinery, medical devices and toys) moved from 2 August 2027 to **2 August 2028**.
+
+That's the entire delay. If your product isn't high-risk, the omnibus changed nothing about your deadlines.
+
+---
+
+## What Didn't Move
+
+- **Banned practices** have applied since February 2025: social scoring, manipulative techniques that cause harm, certain biometric uses. The omnibus *added* bans, covering AI systems that generate non-consensual intimate imagery or child sexual abuse material.
+- **Rules for general-purpose AI models** have applied since August 2025. These fall on the companies that train the models, not on most teams building products on top of them.
+- **Transparency rules (Article 50)** have applied since **2 August 2026**. This is the part that touches the most products, and the part most teams missed.
+
+Breaking the transparency rules can cost up to €15 million or 3% of worldwide annual turnover, whichever is higher. For startups and SMEs, the cap is whichever is *lower*.
+
+![Timeline from 2025 to 2028. Already applying: banned practices since February 2025, general-purpose AI model rules for model makers since August 2025, the Digital Omnibus in force since 27 July 2026, and the Article 50 transparency rules since 2 August 2026, which were not delayed. A today marker sits at December 2026. Two dashed arrows show what moved: high-risk rules for hiring, credit and education (Annex III) moved from August 2026 to 2 December 2027, and high-risk rules for AI in regulated products (Annex I) moved from August 2027 to 2 August 2028.](/blog/eu-ai-act-didnt-go-away-it-moved/ai-act-timeline-after-omnibus.svg)
+*Two high-risk dates moved. Everything left of "today" already applies, including the transparency rules.*
+
+---
+
+## Article 50 in Plain English
+
+Article 50 contains four duties. Each lands on either the **provider** (whoever builds the AI system and puts it out under their name) or the **deployer** (whoever uses it in their own operations).
+
+| If you... | You must... | Who carries it |
+|---|---|---|
+| Let people chat or talk with an AI | Tell them they're dealing with an AI, unless that's obvious | Provider, 50(1) |
+| Generate images, audio, video or text | Mark the output machine-readably, so it can be detected as AI-made | Provider, 50(2) |
+| Use emotion recognition or biometric categorisation | Tell the people it's being used on | Deployer, 50(3) |
+| Publish deepfakes, or AI-written text on matters of public interest | Disclose that it's AI-generated or manipulated | Deployer, 50(4) |
+
+The disclosure has to be clear, and it has to come no later than the first interaction or exposure.
+
+**Provider or deployer?** Often both. Say you put a support chatbot on your site, under your brand, built on another company's model API. The usual reading is that you're the **provider of that chatbot**, because you built the system and put it into service, and also its deployer. The model company is the provider of the *model*, which comes with a different set of rules. Don't assume your API terms of service cover your Article 50 duties.
+
+**The Code of Practice.** In June 2026 the Commission [published a final, voluntary Code of Practice](https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content) on marking and labelling AI-generated content. It covers [two of the four duties](https://www.twobirds.com/en/insights/2026/taking-the-eu-ai-act-to-practice-the-final-transparency-code-of-practice): marking (50(2)) and labelling (50(4)). Chatbot disclosure isn't in it. The Code is voluntary, but it's the clearest description you'll find of what "good enough" looks like.
+
+On grace periods, sources disagree about the details. The most generous reading gives generators already on the market before August until 2 December 2026, and that date has already passed. Either way, there's no grace left.
+
+![Five yes-or-no questions, each with what a yes means. Do people chat or talk with it: tell them it's an AI at first contact, Article 50(1), provider. Does it generate images, audio, video or text: mark outputs as AI-made in a machine-readable way, Article 50(2), provider. Do you publish deepfakes or AI-written text on matters of public interest: label it visibly, or have a human editor take responsibility for text, Article 50(4), deployer. Does it read emotions or sort people by biometrics: inform the people it's used on, Article 50(3), deployer. The first four apply since August 2026. Is it used for hiring, credit, education or essential services: it is high-risk, with full rules from 2 December 2027, so start logging and documentation now.](/blog/eu-ai-act-didnt-go-away-it-moved/which-rule-hits-you.svg)
+*Five questions. Answer them for every AI feature you ship, including the small ones.*
+
+---
+
+## What to Build: Four Small Things
+
+### 1. A chatbot disclosure nobody can miss
+
+Not a line in the terms of service, and not a tooltip. Make it the first thing the user sees in the conversation:
+
+```tsx
+// ChatWindow.tsx: the disclosure renders before the first message of every conversation
+export function AiDisclosure() {
+  return (
+    <p role="note" className="ai-disclosure">
+      You're chatting with an AI assistant, not a person.{' '}
+      <a href="/support/human">Talk to a human instead</a>
+    </p>
+  )
+}
+
+export function ChatWindow({ messages }: { messages: Message[] }) {
+  return (
+    <section aria-label="Support chat">
+      <AiDisclosure />
+      {messages.map(m => <ChatBubble key={m.id} message={m} />)}
+    </section>
+  )
+}
+```
+
+The "talk to a human" link isn't required by Article 50. It's cheap, though, and people who know they're talking to a bot often want a way out. For voice, say it in the first sentence: "Hi, I'm an automated assistant for Acme…" is all it takes.
+
+### 2. Keep the marks on generated media, and stop deleting them
+
+Many image-generation APIs already embed provenance data in their output, such as C2PA content credentials or watermarks. The trap is that your own pipeline may quietly remove it, because image tools often strip metadata by default.
+
+I tested this with sharp, the image library behind a lot of Node.js image processing. I took an image tagged as AI-generated using the IPTC standard field, then resized it:
+
+```text
+source has AI tag:                true
+after resize (default settings):  false   <- the tag is gone
+after resize + keepMetadata():    true
+```
+
+One line fixes it:
+
+```ts
+import sharp from 'sharp'
+
+await sharp('generated.png')
+  .resize(1200)
+  .keepMetadata()   // without this, sharp drops EXIF/XMP, AI-provenance fields included
+  .toFile('generated-1200.png')
+```
+
+If you add your own marker, add it as the **last** step of the pipeline, after every resize and compression. ExifTool can write the standard IPTC "digital source type" field:
+
+```bash
+exiftool -XMP-iptcExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia" final.png
+```
+
+A metadata tag is easy to strip, so treat it as the minimum, not the finish line. The Code of Practice favours layering several techniques. Start by asking your model provider what they already embed, then make sure your pipeline keeps it.
+
+### 3. Label AI-written public text, or put a human in charge of it
+
+If your product publishes AI-written text to inform the public on matters of public interest (news summaries, market updates, explainers on public issues), that text needs a visible label. The exception is text that went through human review or editorial control, where a person or company takes editorial responsibility for it. So you have two compliant designs: label it, or route it through an editor who reviews it, owns it, and leaves a record that they did.
+
+```ts
+// publish.ts: the label follows the workflow, not anyone's memory
+type Article = { body: string; aiGenerated: boolean; editorApprovedBy?: string }
+
+export function disclosureFor(a: Article): string | null {
+  if (!a.aiGenerated) return null
+  if (a.editorApprovedBy) return null // a human took editorial responsibility, so log who and when
+  return 'This text was generated by AI.'
+}
+```
+
+### 4. An inventory you can hand to someone
+
+When a customer, investor or regulator asks "how do you comply?", the answer starts with a list. Keep that list in the repo, next to the code it describes:
+
+```yaml
+# ai-inventory.yaml: one entry per AI feature
+- feature: support-chat
+  role: provider              # we built it and ship it under our name
+  model: third-party LLM via API
+  article_50:
+    - duty: "50(1) disclose AI interaction"
+      how: "AiDisclosure banner at the top of every new conversation"
+      evidence: "src/chat/AiDisclosure.tsx, screenshot in docs/compliance/"
+  high_risk: false            # re-check if it's ever used for hiring or credit decisions
+
+- feature: product-image-generator
+  role: provider
+  article_50:
+    - duty: "50(2) machine-readable marking"
+      how: "Provider credentials kept with keepMetadata(); IPTC tag added as the last step"
+      evidence: "tests/media/test_provenance.py"
+  high_risk: false
+```
+
+---
+
+## If You Might Be High-Risk, Use the Extra Year
+
+If your AI ranks job applicants, scores creditworthiness, grades students or decides who gets essential services, the delay gives you until December 2027. That's a year to build the things that take a year: risk management, data governance, logging, human oversight and technical documentation. Start with logging. It's the one piece you can't fill in after the fact.
+
+---
+
+## A 30-Minute Audit for This Week
+
+1. List every place your product uses AI, including the "small" features.
+2. For each one, answer the five questions in the diagram above.
+3. Open your chatbot in a private window. Is the AI disclosure visible before the first reply?
+4. Generate an image, run it through your full pipeline, download the final file, and check whether any provenance metadata survived.
+5. Find everything you publish automatically. Is each item labelled, or approved by a human with a record of it?
+6. Ask whether any feature could drift into hiring, credit, education or essential services. If so, put December 2027 on the roadmap now.
+
+---
+
+## Key Takeaways
+
+- The Digital Omnibus (in force since 27 July 2026) moved only the high-risk deadlines: Annex III to 2 December 2027, Annex I to 2 August 2028.
+- Banned practices, general-purpose model rules and the Article 50 transparency duties were not delayed. Article 50 has applied since 2 August 2026.
+- Article 50 means: tell people when they're talking to an AI, mark generated media machine-readably, label deepfakes and AI-written public-interest text, and inform people about emotion recognition.
+- If you ship a chatbot under your brand on someone else's model, you're likely its provider. The API vendor's compliance doesn't cover yours.
+- Check whether your own image pipeline strips provenance metadata. In my test, sharp's default resize deleted the AI tag.
+
+---
+
+## Related Posts
+
+- [AI Security & Sovereignty: The Gap Nobody Has Actually Closed](/blog/ai-security-sovereignty): the regulatory fault line around who controls AI processing.
+- [Cloud 3.0, Explained: What "Sovereign Cloud" Actually Means for Your Stack](/blog/cloud-3-0-sovereign-cloud-explained): the infrastructure side of European AI rules.
+- [Agent Reliability Blueprint: SLOs, Guardrails, and Human Override](/blog/agent-reliability-blueprint): logging and human oversight, the same muscles the high-risk rules will demand.
+- [AI Just Found Cracks in the Internet's Encryption](/blog/ai-found-cracks-in-internet-encryption-post-quantum): the other deadline that moved this season.
+
+---
+
+*"Delayed" describes one chapter. The chapter about telling people they're talking to a machine has been open since August.*

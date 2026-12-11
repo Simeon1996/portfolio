@@ -6,7 +6,13 @@ import Link from 'next/link'
 import ContactForm from './ContactForm'
 import ThemeToggle from './ThemeToggle'
 import { PROJECT_DETAILS } from '@/lib/projects'
-import { SERVICES } from '@/lib/services'
+import { SERVICES, REVIEW_OFFER, REVIEW_LABEL } from '@/lib/services'
+
+/** Contact form options: the paid review first, then the full services. Module-level so the reference stays stable. */
+const CONTACT_OPTIONS = [
+  { num: '00', slug: REVIEW_OFFER.slug, title: REVIEW_LABEL, formNote: REVIEW_OFFER.formNote },
+  ...SERVICES,
+]
 
 // ─────────────────────────────────────────────
 // DATA — edit everything in this section
@@ -851,7 +857,7 @@ export default function PortfolioClient({ latestPosts }: { latestPosts: Post[] }
             </div>
 
             {/* RIGHT — form */}
-            <ContactForm C={C} mono={mono} services={SERVICES} form={{
+            <ContactForm C={C} mono={mono} services={CONTACT_OPTIONS} form={{
               nameLabel: 'Your Name',
               namePlaceholder: 'Jane Smith',
               emailLabel: 'Email Address',

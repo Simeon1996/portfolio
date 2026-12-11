@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="pq-title pq-desc">
+  <title id="pq-title">Where Post-Quantum Already Protects You</title>
+  <desc id="pq-desc">Two panels. Left panel, keeping traffic secret with key exchange: browser to CDN or edge is marked ON because hybrid ML-KEM is on by default in major browsers; edge to your origin, service to service and app to database, and SSH into servers are marked CHECK because they depend on your library and server versions. Right panel, proving who is talking with signatures: TLS certificates, login tokens such as JWTs, and code and package signing are marked CLASSIC because they still use RSA or ECDSA P-256; post-quantum certificates are marked NOT YET because they are standardized but not deployed on the public web.</desc>
+  <defs>
+    <linearGradient id="pq-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <style>
+      .pq-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .pq-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .pq-panel { font: 700 19px 'Space Grotesk', sans-serif; letter-spacing: 1.5px; }
+      .pq-psub  { font: 500 13px 'Space Mono', monospace; fill: #7d9fb8; }
+      .pq-hop   { font: 700 17px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .pq-note  { font: 500 13px 'Space Mono', monospace; fill: #8fb3cc; }
+      .pq-chip  { font: 700 12px 'Space Mono', monospace; letter-spacing: 1.5px; }
+      .pq-foot  { font: 500 13px 'Space Mono', monospace; fill: #5f86a3; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#pq-bg)"/>
+
+  <text class="pq-title" x="700" y="62" text-anchor="middle">Where Post-Quantum Already Protects You</text>
+  <text class="pq-sub" x="700" y="94" text-anchor="middle">The lock on the front door got upgraded. The ID cards didn't.</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="60" y="130" width="620" height="540" rx="14" fill="rgba(78,203,255,0.04)" stroke="rgba(78,203,255,0.25)"/>
+  <text class="pq-panel" x="90" y="172" fill="#7ee7f7">KEEPING TRAFFIC SECRET</text>
+  <text class="pq-psub" x="90" y="196">job 1: key exchange</text>
+
+  <g>
+    <rect x="84" y="220" width="572" height="96" rx="10" fill="rgba(110,231,183,0.06)" stroke="rgba(110,231,183,0.35)"/>
+    <text class="pq-hop" x="108" y="256">Browser → CDN / edge</text>
+    <text class="pq-note" x="108" y="284">Hybrid ML-KEM on by default in big browsers</text>
+    <rect x="538" y="244" width="98" height="30" rx="15" fill="rgba(110,231,183,0.16)" stroke="#6ee7b7"/>
+    <text class="pq-chip" x="587" y="264" text-anchor="middle" fill="#6ee7b7">ON</text>
+  </g>
+  <g>
+    <rect x="84" y="328" width="572" height="96" rx="10" fill="rgba(255,193,125,0.05)" stroke="rgba(255,193,125,0.32)"/>
+    <text class="pq-hop" x="108" y="364">Edge → your origin</text>
+    <text class="pq-note" x="108" y="392">Depends on your server's TLS library</text>
+    <rect x="538" y="352" width="98" height="30" rx="15" fill="rgba(255,193,125,0.14)" stroke="#ffc17d"/>
+    <text class="pq-chip" x="587" y="372" text-anchor="middle" fill="#ffc17d">CHECK</text>
+  </g>
+  <g>
+    <rect x="84" y="436" width="572" height="96" rx="10" fill="rgba(255,193,125,0.05)" stroke="rgba(255,193,125,0.32)"/>
+    <text class="pq-hop" x="108" y="472">Service → service, app → DB</text>
+    <text class="pq-note" x="108" y="500">Old OpenSSL or JVM builds stay classic</text>
+    <rect x="538" y="460" width="98" height="30" rx="15" fill="rgba(255,193,125,0.14)" stroke="#ffc17d"/>
+    <text class="pq-chip" x="587" y="480" text-anchor="middle" fill="#ffc17d">CHECK</text>
+  </g>
+  <g>
+    <rect x="84" y="544" width="572" height="96" rx="10" fill="rgba(255,193,125,0.05)" stroke="rgba(255,193,125,0.32)"/>
+    <text class="pq-hop" x="108" y="580">SSH into servers</text>
+    <text class="pq-note" x="108" y="608">OpenSSH 10+ prefers mlkem768x25519</text>
+    <rect x="538" y="568" width="98" height="30" rx="15" fill="rgba(255,193,125,0.14)" stroke="#ffc17d"/>
+    <text class="pq-chip" x="587" y="588" text-anchor="middle" fill="#ffc17d">CHECK</text>
+  </g>
+
+  <!-- RIGHT PANEL -->
+  <rect x="720" y="130" width="620" height="540" rx="14" fill="rgba(255,106,158,0.04)" stroke="rgba(255,106,158,0.25)"/>
+  <text class="pq-panel" x="750" y="172" fill="#ff9dbd">PROVING WHO'S TALKING</text>
+  <text class="pq-psub" x="750" y="196">job 2: signatures</text>
+
+  <g>
+    <rect x="744" y="220" width="572" height="96" rx="10" fill="rgba(255,106,158,0.06)" stroke="rgba(255,106,158,0.35)"/>
+    <text class="pq-hop" x="768" y="256">TLS certificates</text>
+    <text class="pq-note" x="768" y="284">Chains are mostly RSA or ECDSA P-256</text>
+    <rect x="1190" y="244" width="106" height="30" rx="15" fill="rgba(255,106,158,0.14)" stroke="#ff9dbd"/>
+    <text class="pq-chip" x="1243" y="264" text-anchor="middle" fill="#ff9dbd">CLASSIC</text>
+  </g>
+  <g>
+    <rect x="744" y="328" width="572" height="96" rx="10" fill="rgba(255,106,158,0.06)" stroke="rgba(255,106,158,0.35)"/>
+    <text class="pq-hop" x="768" y="364">Login tokens (JWT)</text>
+    <text class="pq-note" x="768" y="392">ES256 = ECDSA on P-256, RS256 = RSA</text>
+    <rect x="1190" y="352" width="106" height="30" rx="15" fill="rgba(255,106,158,0.14)" stroke="#ff9dbd"/>
+    <text class="pq-chip" x="1243" y="372" text-anchor="middle" fill="#ff9dbd">CLASSIC</text>
+  </g>
+  <g>
+    <rect x="744" y="436" width="572" height="96" rx="10" fill="rgba(255,106,158,0.06)" stroke="rgba(255,106,158,0.35)"/>
+    <text class="pq-hop" x="768" y="472">Code &amp; package signing</text>
+    <text class="pq-note" x="768" y="500">Long-lived keys: inventory these first</text>
+    <rect x="1190" y="460" width="106" height="30" rx="15" fill="rgba(255,106,158,0.14)" stroke="#ff9dbd"/>
+    <text class="pq-chip" x="1243" y="480" text-anchor="middle" fill="#ff9dbd">CLASSIC</text>
+  </g>
+  <g>
+    <rect x="744" y="544" width="572" height="96" rx="10" fill="rgba(155,192,216,0.05)" stroke="rgba(155,192,216,0.3)"/>
+    <text class="pq-hop" x="768" y="580">Post-quantum certificates</text>
+    <text class="pq-note" x="768" y="608">Standardized (ML-DSA), not on the web yet</text>
+    <rect x="1190" y="568" width="106" height="30" rx="15" fill="rgba(155,192,216,0.12)" stroke="#9bc0d8"/>
+    <text class="pq-chip" x="1243" y="588" text-anchor="middle" fill="#9bc0d8">NOT YET</text>
+  </g>
+
+  <text class="pq-foot" x="700" y="712" text-anchor="middle">ON = post-quantum hybrid today  ·  CHECK = verify your versions  ·  CLASSIC = still pre-quantum math</text>
+</svg>

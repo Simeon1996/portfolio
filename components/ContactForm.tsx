@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const fieldStyle = (C: Record<string, string>, focused: boolean, error: boolean) => ({
   width: '100%',
@@ -32,7 +32,8 @@ const labelStyle = (mono: string, C: Record<string, string>) => ({
 interface Props {
   C: Record<string, string>
   mono: string
-  services: Array<{ num: string; title: string }>
+  /** `slug` lets a link pre-select the option via ?service=<slug>; `formNote` is shown under the select when chosen */
+  services: Array<{ num: string; title: string; slug?: string; formNote?: string }>
   form: {
     nameLabel: string
     namePlaceholder: string
@@ -59,6 +60,15 @@ export default function ContactForm({ C, mono, services, form }: Props) {
   const [focused, setFocused] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [sent,    setSent]    = useState(false)
+
+  // Pre-select a service when arriving from a link like /?service=architecture-review#contact
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('service')
+    const match = wanted ? services.find(s => s.slug === wanted) : undefined
+    if (match) setService(match.title)
+  }, [services])
+
+  const selectedNote = services.find(s => s.title === service)?.formNote
 
   function validate() {
     const e: Record<string, boolean> = {}
@@ -156,6 +166,9 @@ export default function ContactForm({ C, mono, services, form }: Props) {
           </select>
           <span style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', fontSize: 11, color: C.cyan, pointerEvents: 'none', fontFamily: mono }}>↓</span>
         </div>
+        {selectedNote && (
+          <p style={{ margin: '10px 0 0', fontSize: 11, fontWeight: 300, lineHeight: 1.7, color: C.green }}>{selectedNote}</p>
+        )}
       </div>
 
       {/* Description */}

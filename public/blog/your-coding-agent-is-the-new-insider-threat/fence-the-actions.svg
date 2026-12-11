@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="fa-title fa-desc">
+  <title id="fa-title">Fence the Actions, Not the Words</title>
+  <desc id="fa-desc">Left-to-right flow from untrusted text such as web pages, READMEs and issues, to the coding agent, to the actions it takes such as git push, uploads and file reads, to the outside world. Three gates sit on the path: gate one, instruction sources, where web text is treated as data and never as steps to follow; gate two, approval rules, where a human approves pushes, uploads and secret access; gate three, an egress allowlist, so the sandbox can reach only approved domains. A note says a pre-push hook is an alarm, not a wall, because no-verify skips it. A fourth band along the bottom is endpoint inventory: know every machine where an agent runs and how it is configured.</desc>
+  <defs>
+    <linearGradient id="fa-bg" x1="0" y1="0" x2="1400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1625"/>
+      <stop offset="55%" stop-color="#111f33"/>
+      <stop offset="100%" stop-color="#1a2f45"/>
+    </linearGradient>
+    <linearGradient id="fa-gate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ecbff"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <marker id="fa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d9fb8"/>
+    </marker>
+    <style>
+      .fa-title { font: 700 32px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .fa-sub   { font: 500 15px 'Space Mono', monospace; fill: #9bc0d8; }
+      .fa-node  { font: 700 19px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .fa-nsub  { font: 500 13px 'Space Mono', monospace; fill: #8fb3cc; }
+      .fa-gate  { font: 700 14px 'Space Mono', monospace; fill: #7ee7c9; letter-spacing: 1px; }
+      .fa-gnote { font: 500 13px 'Space Mono', monospace; fill: #a9c6db; }
+      .fa-warn  { font: 500 13px 'Space Mono', monospace; fill: #ff9dbd; }
+      .fa-band  { font: 700 17px 'Space Grotesk', sans-serif; fill: #e8f6ff; }
+      .fa-foot  { font: 500 13px 'Space Mono', monospace; fill: #5f86a3; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#fa-bg)"/>
+
+  <text class="fa-title" x="700" y="62" text-anchor="middle">Fence the Actions, Not the Words</text>
+  <text class="fa-sub" x="700" y="94" text-anchor="middle">You can't reliably spot a persuasive paragraph. You can limit what follows from it.</text>
+
+  <!-- nodes -->
+  <rect x="50" y="270" width="210" height="120" rx="12" fill="rgba(255,106,158,0.07)" stroke="rgba(255,106,158,0.45)"/>
+  <text class="fa-node" x="155" y="318" text-anchor="middle">Untrusted text</text>
+  <text class="fa-nsub" x="155" y="344" text-anchor="middle">web pages, READMEs,</text>
+  <text class="fa-nsub" x="155" y="364" text-anchor="middle">issues, error logs</text>
+
+  <rect x="410" y="270" width="200" height="120" rx="12" fill="rgba(78,203,255,0.09)" stroke="rgba(78,203,255,0.55)"/>
+  <text class="fa-node" x="510" y="318" text-anchor="middle">Coding agent</text>
+  <text class="fa-nsub" x="510" y="344" text-anchor="middle">obedient, capable,</text>
+  <text class="fa-nsub" x="510" y="364" text-anchor="middle">no sense of intent</text>
+
+  <rect x="760" y="270" width="220" height="120" rx="12" fill="rgba(255,193,125,0.07)" stroke="rgba(255,193,125,0.45)"/>
+  <text class="fa-node" x="870" y="318" text-anchor="middle">Actions</text>
+  <text class="fa-nsub" x="870" y="344" text-anchor="middle">git push, uploads,</text>
+  <text class="fa-nsub" x="870" y="364" text-anchor="middle">reading secrets</text>
+
+  <rect x="1130" y="270" width="210" height="120" rx="12" fill="rgba(155,192,216,0.06)" stroke="rgba(155,192,216,0.35)"/>
+  <text class="fa-node" x="1235" y="318" text-anchor="middle">Outside world</text>
+  <text class="fa-nsub" x="1235" y="344" text-anchor="middle">any server on</text>
+  <text class="fa-nsub" x="1235" y="364" text-anchor="middle">the internet</text>
+
+  <!-- flow arrows -->
+  <line x1="262" y1="330" x2="404" y2="330" stroke="#7d9fb8" stroke-width="2" marker-end="url(#fa-arrow)"/>
+  <line x1="612" y1="330" x2="754" y2="330" stroke="#7d9fb8" stroke-width="2" marker-end="url(#fa-arrow)"/>
+  <line x1="982" y1="330" x2="1124" y2="330" stroke="#7d9fb8" stroke-width="2" marker-end="url(#fa-arrow)"/>
+
+  <!-- gates -->
+  <rect x="323" y="230" width="24" height="200" rx="6" fill="url(#fa-gate)" opacity="0.9"/>
+  <text class="fa-gate" x="335" y="208" text-anchor="middle">1 · SOURCES</text>
+  <text class="fa-gnote" x="335" y="462" text-anchor="middle">web text is data,</text>
+  <text class="fa-gnote" x="335" y="482" text-anchor="middle">never steps to follow</text>
+
+  <rect x="673" y="230" width="24" height="200" rx="6" fill="url(#fa-gate)" opacity="0.9"/>
+  <text class="fa-gate" x="685" y="208" text-anchor="middle">2 · APPROVALS</text>
+  <text class="fa-gnote" x="685" y="462" text-anchor="middle">a human clicks for push,</text>
+  <text class="fa-gnote" x="685" y="482" text-anchor="middle">uploads and secrets</text>
+
+  <rect x="1043" y="230" width="24" height="200" rx="6" fill="url(#fa-gate)" opacity="0.9"/>
+  <text class="fa-gate" x="1055" y="208" text-anchor="middle">3 · EGRESS</text>
+  <text class="fa-gnote" x="1055" y="462" text-anchor="middle">sandbox reaches only</text>
+  <text class="fa-gnote" x="1055" y="482" text-anchor="middle">approved domains</text>
+  <text class="fa-warn" x="1055" y="512" text-anchor="middle">a pre-push hook is an alarm,</text>
+  <text class="fa-warn" x="1055" y="532" text-anchor="middle">not a wall: --no-verify skips it</text>
+
+  <!-- band 4 -->
+  <rect x="50" y="572" width="1290" height="76" rx="12" fill="rgba(110,231,183,0.06)" stroke="rgba(110,231,183,0.4)"/>
+  <text class="fa-gate" x="78" y="604">4 · INVENTORY</text>
+  <text class="fa-band" x="78" y="630">Know every machine where an agent runs, how it was installed, and whether approvals are switched off.</text>
+
+  <text class="fa-foot" x="700" y="708" text-anchor="middle">Gate 3 is the one that holds when the others are talked around.</text>
+</svg>

@@ -12,6 +12,8 @@ export interface Post {
   updatedAt?: string
   excerpt: string
   tags: string[]
+  /** Optional frontmatter override for the end-of-post call to action: a service slug, or 'general' */
+  service?: string
   published: boolean
   readingTime: number
   wordCount: number
@@ -34,6 +36,7 @@ export function getAllPosts(): Post[] {
         updatedAt: data.updatedAt ? new Date(data.updatedAt).toISOString() : undefined,
         excerpt: data.excerpt ?? '',
         tags: data.tags ?? [],
+        service: typeof data.service === 'string' ? data.service : undefined,
         published: data.published !== false,
         readingTime: Math.ceil(stats.minutes),
         wordCount: content.split(/\s+/).filter(Boolean).length,

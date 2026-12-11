@@ -1,0 +1,8 @@
+- [Blog Post Inventory](project_blog_inventory.md) — Titles, slugs, dates, tags for all posts; update when a new post is published
+- [User Profile](user_profile.md) — Senior AI/LLM dev audience, advanced Python, production + news-commentary focus, style conventions
+- [Site Conventions](project_site_conventions.md) — Exact frontmatter schema, no-markdown-tables rule, SVG gradient bug fix, two image-path conventions, post structure template
+- [Image reqs can flip mid-task](feedback_image_requirements_can_change_midtask.md) — "No images" brief was later overridden by coordinator; keep stats callout-ready and follow per-post SVG folder convention
+- [Service-pitch post conventions](project_service_pitch_posts.md) — Non-tutorial "what I build for clients" posts: use /#contact and /services#<slug> CTAs, skip Key Takeaways, ~800-1200 words
+- [Author's Client Agent Projects](project_author_client_agents.md) — Real named projects (Helix, Warden, Manila) for grounding "I build agents for clients" anecdotes
+- [Build-log posts & word-count](feedback_buildlog_posts_and_wordcount.md) — Third post type (first-person experiment, personal tallies only); draft lean when a brief gives a hard word-count range
+- [External product promo posts](project_external_product_promo_posts.md) — Fourth post type (invite-to-try a 3rd-party site, no ownership claim); skip Key Takeaways, add Try It CTA, watch aggregate-vs-breakdown numeric trap

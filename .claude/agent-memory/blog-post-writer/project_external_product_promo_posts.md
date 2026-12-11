@@ -1,0 +1,21 @@
+---
+name: project_external_product_promo_posts
+description: Conventions for posts promoting a third-party product/site the author doesn't own (as opposed to tutorials or [[project_service_pitch_posts]] pitching the author's own client work).
+metadata:
+  type: project
+---
+
+A fourth post sub-genre, first written 2026-08-21: **externally-promotional** posts, inviting readers to try a product the author does not claim to own or build (e.g. "ReferentialSheet: Developer Cheatsheets for AWS, Docker, Kubernetes", `/blog/referential-sheet-developer-cheatsheets`, promoting `https://referential-sheet.com`). Distinct from [[project_service_pitch_posts]] (which pitch the author's own paid work and CTA to `/#contact` or `/services#<slug>`) — here the CTA is an external URL, and authorship of the product should NOT be claimed unless the brief explicitly says the author built it. Framed instead as "here's a tool that solves a real problem, I use/recommend it" — first person but not first-person-builder.
+
+**Structural choices that worked well, no pushback yet (treat as validated default until told otherwise):**
+- Skipped `## Key Takeaways` (same rationale as [[project_service_pitch_posts]] — a bullet recap doesn't fit an invitation-to-try piece) but kept `## Related Posts`.
+- Added a dedicated `## Try It` CTA section immediately before Related Posts, ending with the external link.
+- Kept the honest-practitioner voice by including an explicit "what it's missing" section naming a real gap (the product's public library had no LangChain/LangGraph cheatsheets, while this blog does) and cross-linking to the blog's own posts for that gap — reads as candid instead of like an ad, and gives a natural home for internal links.
+- Verified the product's actual page paths (e.g. `/explore`) via WebFetch on the live site before linking, rather than guessing — a brief's "verified facts" list won't always include every URL path you need to link to.
+
+**Word count / title-length tension:** brief asked for title "under ~65 chars if possible" while also requiring the brand name plus the keyword phrase "developer cheatsheets" plus multiple named technologies all in the title — those requirements combined don't fit in 65 chars. Landed on 67 chars (brand + "Developer Cheatsheets for AWS, Docker, Kubernetes") and treated the char count as the soft target it was labeled ("if possible"), prioritizing the explicit keyword-phrase requirement over the length ceiling. Reasonable resolution when the same brief lists multiple SEO requirements that can't all be satisfied within a stated length.
+
+**Numeric-consistency trap, generalized from [[project_site_conventions]]'s SVG-gradient-line note:** when a brief hands you an aggregate stat (e.g. "54 cheatsheets total") *and* a detailed breakdown to enumerate (e.g. named catalog grouped into 8 categories), manually summing the breakdown can land short of the stated aggregate (here: named items totaled 49, not 54) — likely because the brief's breakdown is illustrative/non-exhaustive, not because the aggregate is wrong. Do not silently reconcile by inventing extra items, and do not place the aggregate number directly adjacent to the full enumerated list (that adjacency is what invites a reader to count and catch the mismatch). Instead: state the aggregate once, separately, and introduce the enumerated breakdown with hedge language ("you'll find groups like:", "including:") that doesn't claim exhaustiveness. Applies to any post pairing a headline stat with a detailed itemized list sourced from the same brief.
+
+**Why:** This is a new, distinct post category from the three already tracked ([[project_site_conventions]] tutorials, [[project_service_pitch_posts]], [[feedback_buildlog_posts_and_wordcount]]) — worth its own memory so the next external-product-promo brief doesn't require re-deriving these structural choices.
+**How to apply:** When asked to promote a third-party product/site, use this file's structural pattern (skip Key Takeaways, add a `## Try It` CTA section, include an honest "what it's missing" gap section if one exists, verify exact external URLs live rather than guessing) as the default, and watch for the aggregate-vs-breakdown numeric trap whenever a brief supplies both a total count and a detailed list.

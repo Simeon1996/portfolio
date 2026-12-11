@@ -1,0 +1,236 @@
+---
+title: "Writing Code Is Solved. Proving It Works Isn't."
+date: 2026-12-11
+excerpt: "An agent can write 2,000 lines before your coffee cools. Nobody can review 2,000 lines that fast, and an AI reviewer saying 'looks good' isn't proof. Here's how to turn 'I think it works' into evidence: property tests, mutation testing, locked acceptance tests and a merge policy based on risk."
+tags: ["AI", "Software Engineering", "Testing", "Code Quality", "Developer Tools"]
+published: true
+---
+
+# Writing Code Is Solved. Proving It Works Isn't.
+
+The pull request changes 1,900 lines. Every check is green. An AI reviewer has left a comment: *"Clean implementation, good test coverage, LGTM."*
+
+So which of those three facts proves the code works?
+
+None of them, really. The line count measures effort, not correctness. Green checks mean the tests that exist passed, and the same agent may have written those tests. The AI review tells you the code *looks like* good code, which is a different claim from "it does the right thing."
+
+"Solved" in the title is a provocation, but only a small one. In late 2026, producing plausible code is the cheap part of the job. The expensive part has moved to knowing whether the code is right. This post is about making that part cheap too.
+
+---
+
+## Review and Verification Are Different Jobs
+
+[The New Stack drew a useful line](https://thenewstack.io/automate-ai-agent-verification/) this week. **Review** asks whether a change fits the codebase: naming, structure, approach. **Verification** asks whether there's evidence the change does what it's supposed to do.
+
+AI reviewers have become genuinely good at review. Verification can't be done by reading, though. It's done by running things and comparing the results against something *the code's author didn't write*.
+
+That last part matters more than anything else in this post.
+
+---
+
+## The Homework Problem
+
+When one agent writes both the code and the tests, the tests tend to check what the code *does* rather than what it *should* do. It's a student grading their own homework, using an answer key copied from their own answers.
+
+Here's a real example. Ask an agent for a function that splits a restaurant bill (in cents) between a number of people, and you might get this:
+
+```python
+def split_bill(total_cents: int, people: int) -> list[int]:
+    share = total_cents // people
+    return [share] * people
+```
+
+And these tests:
+
+```python
+def test_split_bill():
+    assert split_bill(1000, 4) == [250, 250, 250, 250]
+    assert split_bill(600, 3) == [200, 200, 200]
+```
+
+The tests pass with 100% coverage. A reviewer, human or AI, skims it and approves. And it's wrong. Split €10.00 three ways and you get 333 + 333 + 333 = 999: a cent disappears. It only happens when the total doesn't divide evenly, which in real life is most bills. Both example tests happen to use numbers that divide evenly.
+
+Nobody was careless. The tests simply share the code's blind spot.
+
+---
+
+## Fix 1: Test Rules, Not Examples
+
+Instead of picking inputs by hand, write down the **rules that must hold for every input** and let a tool search for inputs that break them. This is called property-based testing. For splitting a bill, the rules are obvious once you say them out loud:
+
+- Everyone gets a share: there are exactly `people` parts.
+- No money appears or disappears: the parts add up to the total.
+- It's fair: nobody pays more than one cent more than anyone else.
+
+With Python's Hypothesis library, those rules become a test:
+
+```python
+from hypothesis import given, strategies as st
+
+@given(total=st.integers(min_value=0, max_value=1_000_000),
+       people=st.integers(min_value=1, max_value=50))
+def test_split_bill_rules(total, people):
+    parts = split_bill(total, people)
+    assert len(parts) == people
+    assert sum(parts) == total               # no cent goes missing
+    assert max(parts) - min(parts) <= 1      # nobody pays more than 1 cent extra
+```
+
+I ran it against the agent's version. The whole run took about half a second, and Hypothesis reported the smallest failing input it could find:
+
+```text
+>       assert sum(parts) == total
+E       assert 0 == 1
+E           total=1,
+E           people=2,
+```
+
+Split 1 cent between 2 people and the function hands out nothing. The fix gives the leftover cents to the first few people:
+
+```python
+def split_bill(total_cents: int, people: int) -> list[int]:
+    share, remainder = divmod(total_cents, people)
+    return [share + 1] * remainder + [share] * (people - remainder)
+```
+
+This matters especially with agents. Rules are short, readable and come straight from the requirement, so they're perfect for **you** to write and the agent to satisfy. Three rules are much easier to review than thirty hand-picked examples.
+
+---
+
+## Fix 2: Test the Tests
+
+Coverage tells you which lines ran. It doesn't tell you whether your tests would *notice* if those lines were wrong. Mutation testing does. A tool introduces small, deliberate bugs called "mutants" (turning `+` into `-`, or `1` into `2`) and runs your tests against each one. If the tests still pass, that mutant **survived**, and you've found a blind spot.
+
+I ran [mutmut](https://github.com/boxed/mutmut) on the *fixed* `split_bill`, once with just the agent's two example tests and once with the rules test added:
+
+```toml
+# pyproject.toml
+[tool.mutmut]
+source_paths = ["src/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+```
+
+```bash
+mutmut run       # create the mutants and run the tests against each one
+mutmut results   # list the ones that survived
+```
+
+| Tests | Mutants caught | Survived |
+|---|---|---|
+| The agent's two example tests | 8 of 11 | 3 |
+| Plus the three-rule property test | 11 of 11 | 0 |
+
+The survivors were telling. Changing `share + 1` to `share - 1` or `share + 2` went completely unnoticed by the example tests, because neither example leaves a remainder. The line that handles leftover cents was never really tested at all.
+
+Mutation testing is slow on large codebases, so don't run it on everything. Point it at the modules an agent changed in a pull request. That's exactly where you need to know whether the new tests have teeth.
+
+---
+
+## Fix 3: Lock the Answer Key
+
+If an agent can edit the tests it's graded against, it can "fix" a failing test by changing the test. Sometimes changing a test is right, because requirements change. But it should never happen quietly, in the same pull request as the code it's supposed to judge.
+
+Split your tests into two groups:
+
+- **Acceptance tests**, written or approved by a human from the requirement. The agent may *run* them but never edit them.
+- **Everything else**: the agent's own unit tests, which it can change freely.
+
+Then enforce the split in CI:
+
+```yaml
+# .github/workflows/guard-acceptance-tests.yml
+name: guard-acceptance-tests
+on: pull_request
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Block unreviewed edits to acceptance tests
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'tests-approved') }}
+        run: |
+          changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          if echo "$changed" | grep -q '^tests/acceptance/'; then
+            echo "::error::This PR edits acceptance tests. A human must review them and add the 'tests-approved' label."
+            exit 1
+          fi
+```
+
+Add a CODEOWNERS entry (`/tests/acceptance/ @your-team`) so any change to the answer key always needs a human's approval.
+
+---
+
+## Fix 4: Match the Proof to the Risk
+
+Not every change deserves the same scrutiny. Fixing a typo in the docs and changing how payments round shouldn't go through the same gate. Sort changes by what breaks if they're wrong:
+
+![Three columns of merge rules sorted by what breaks if a change is wrong. Tier one, low blast radius: docs and comments, test-only changes, internal scripts, UI copy; merges automatically when every check is green, typically in minutes. Tier two, business logic: pricing and discount rules, API handlers, data transforms, feature logic; needs an evidence pack and a ten-minute human skim, typically the same day. Tier three, money, auth, data and infrastructure: payments and refunds, auth and permissions, database migrations, infrastructure as code; needs human review, a canary rollout and a written rollback plan, typically in a planned release. The tier is decided by the file paths a change touches, so an agent can't argue its way into a lower tier.](/blog/writing-code-is-solved-proving-it-works-isnt/risk-tiered-merge-policy.svg)
+*The tier comes from the files a change touches, not from how confident the pull request sounds.*
+
+Decide the tier from file paths, using something like CODEOWNERS or a small CI step that maps directories to tiers. That way an agent can't talk its way into a lower tier by writing a reassuring description.
+
+---
+
+## The Evidence Pack
+
+This is the pull request template I ask agents to fill in. It turns "trust me" into something you can check in two minutes:
+
+```markdown
+## What changed
+One paragraph, in plain words.
+
+## Evidence
+- [ ] Acceptance tests: `pytest tests/acceptance` -> 14 passed (not edited in this PR)
+- [ ] Property tests added: each rule in one line
+- [ ] Mutation score on changed files: 11/11 caught
+- [ ] Ran it for real: command, URL or screenshot of the actual behaviour
+
+## Not verified
+What wasn't tested, and why. (An empty section here is a red flag.)
+
+## Rollback
+How to undo this in under five minutes.
+```
+
+The **Not verified** section is the most valuable part of the template. An honest gap tells you exactly where to look. An evidence pack that claims everything was checked usually means something wasn't.
+
+---
+
+## Putting It Together: The Verification Ladder
+
+Each technique catches a different kind of bug. Put them in order of cost and you get a ladder: cheap checks at the bottom run on every change, and expensive ones at the top are saved for changes that earn them. The agent can climb the lower rungs on its own as it works. Your pipeline owns the upper ones.
+
+![A ladder of seven verification rungs, cheapest at the bottom. One, types and lint, catches typos, wrong shapes and dead code. Two, example tests, catch the cases someone thought of. Three, property tests, catch the cases nobody thought of. Four, mutation testing, catches tests that don't actually test. These four form the agent's inner loop, run on every change. Five, integration or real-browser tests, catch parts that don't fit together. Six, a preview deploy with a smoke test, catches config, environment variables and the real platform. Seven, a canary behind a feature flag, catches what only real users trigger. These three form the pipeline's outer loop, owned by CI rather than the agent. Cost and time rise toward the top.](/blog/writing-code-is-solved-proving-it-works-isnt/verification-ladder.svg)
+*Skipping a rung means trusting the author on the kind of bug that rung would have caught.*
+
+---
+
+## What This Means for You
+
+The job didn't disappear. It moved. Writing a precise rule like "the parts must add up to the total" is now worth more than writing the function that satisfies it. [Spec-driven development](/blog/vibe-coding-is-dead-spec-driven-development) is about telling an agent *what* to build. Verification is about proving it did, with evidence produced by someone other than the author.
+
+---
+
+## Key Takeaways
+
+- Review asks "does this fit?" and verification asks "is there evidence it works?" AI reviewers help with the first, but they aren't evidence.
+- When one agent writes both the code and the tests, the tests inherit the code's blind spots. In the bill-splitting example, 100% coverage hid a missing cent.
+- Property-based tests check rules across thousands of inputs. Hypothesis found the bug in about half a second.
+- Mutation testing tests your tests. The agent's examples caught 8 of 11 mutants, and adding three rules caught all 11.
+- Lock the acceptance tests the agent is graded on, tier merges by blast radius, and require an evidence pack with an honest "not verified" section.
+
+---
+
+## Related Posts
+
+- [Vibe Coding Is Dead. Spec-Driven Development Is What Comes Next](/blog/vibe-coding-is-dead-spec-driven-development): the "what to build" half of this post's "prove it works."
+- [The Vibe Coding Hangover: The AI Code Quality Crisis of 2026](/blog/the-vibe-coding-hangover): why unverified AI code became a problem in the first place.
+- [How Developers Actually Use AI Coding Agents in 2026](/blog/how-developers-actually-use-ai-coding-agents): the small, supervised loop that verification plugs into.
+- [Your Coding Agent Is the New Insider Threat](/blog/your-coding-agent-is-the-new-insider-threat): the security side of letting agents act on their own.
+
+---
+
+*Green checks tell you the tests passed. They don't tell you who wrote the tests.*

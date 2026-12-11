@@ -1,0 +1,203 @@
+---
+title: "AI Just Found Cracks in the Internet's Encryption. Your Post-Quantum Deadline Moved Up."
+date: 2026-12-11
+excerpt: "OpenAI and Anthropic confirmed that their models found weaknesses in some of the math that secures the internet. Nobody named the algorithm and nobody calls it an emergency, yet the NSA, Chrome and Microsoft all moved their dates. Here's what that means for your stack, in plain words, with commands you can run today."
+tags: ["Security", "Cryptography", "Post-Quantum", "Infrastructure", "DevOps"]
+published: true
+---
+
+# AI Just Found Cracks in the Internet's Encryption. Your Post-Quantum Deadline Moved Up.
+
+Every time your app calls an API, logs someone in or downloads a package, it relies on a few math problems being too hard to solve. Not "hard for a person." Hard for every computer on the planet, working together, for longer than anyone will be alive. That promise is the only reason the padlock icon in your browser means anything.
+
+In the first week of December 2026, two AI labs said some of that math has cracks in it. Their own models found them.
+
+Nobody is saying your HTTPS breaks tomorrow. But the people who set security deadlines (the NSA, Google's Chrome team, Microsoft) moved those deadlines anyway. This post explains what happened, what it means without the jargon, and what to check in your own systems this week. You don't need a cryptography background. You need a terminal.
+
+---
+
+## What Actually Happened
+
+Three things landed within a few days of each other:
+
+- **2 December: the NSA.** It told operators of US national-security systems to [speed up their move to post-quantum cryptography](https://www.infosecurity-magazine.com/news/openai-anthropic-crypto-weaknesses/) and to replace algorithms that aren't on its approved list. That list allows the elliptic curves P-384 and P-521, which leaves P-256 (the most common curve on the web) on the "replace" side. The advisory didn't say anything was broken.
+- **5 December: OpenAI and Anthropic.** In a [joint statement](https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/), the two companies said researchers at each had separately found weaknesses in the math underneath some of today's internet cryptography while testing unreleased models. They said the findings are not an immediate threat to the public and that NIST's post-quantum standards are not affected. Both are moving their own systems to post-quantum cryptography by the first half of 2027. They've restricted access to the findings and aren't publishing their methods.
+- **The same week: the browsers.** [Chrome will stop trusting](https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/) certificate-authority keys that use ECDSA P-256 from 15 March 2027. Microsoft said Edge will follow, and that it plans to remove P-256 root certificates from the Windows trusted root program in February 2027. Mozilla said it's working on moving away from P-256 certificates but gave no date.
+
+Here's what nobody said: which algorithm is affected, whether an attack needs a quantum computer, and how much one would cost to run. So treat any headline claiming "P-256 is broken" as a guess. The browsers are being careful. None of them has announced a break.
+
+---
+
+## Cryptography in 60 Seconds
+
+An encrypted connection does two separate jobs. It helps to keep them apart, because right now they're in very different shape.
+
+1. **Agreeing on a secret (key exchange).** Two machines that have never met agree on a shared secret key, in public, without anyone listening being able to work it out. Picture two people mixing paint in front of a crowd: the crowd sees every color that gets passed back and forth, but can't separate the mix to get the secret color. Today this usually means X25519 or ECDH on P-256.
+2. **Proving who's talking (signatures).** A certificate says "this server really is yourbank.com," and a signature proves it, like a wax seal on an envelope. Today that's usually RSA or ECDSA, very often on P-256.
+
+Post-quantum cryptography does both jobs with different math, built on lattices and hash functions instead of curves and prime numbers. NIST finalized the main standards in 2024:
+
+| Job | What most systems use today | Post-quantum replacement |
+|---|---|---|
+| Agree on a secret | X25519, ECDH on P-256 | **ML-KEM** (FIPS 203) |
+| Prove identity | RSA, ECDSA on P-256 | **ML-DSA** (FIPS 204), **SLH-DSA** (FIPS 205) |
+
+According to the labs, the weaknesses they found don't apply to these standards. That's the good news: the replacement already exists. The work is in swapping it in.
+
+---
+
+## "Not an Immediate Threat." So Why the Rush?
+
+Because of an attack that doesn't need broken math today: **harvest now, decrypt later**. Someone records your encrypted traffic now, stores it (storage is cheap), and waits. Once the math falls, whether to a quantum computer or a smarter algorithm, every recording becomes readable.
+
+So the useful question isn't "is my encryption broken today?" It's this:
+
+> **How long must this data stay secret, plus how long will my migration take? Is that longer than the math will last?**
+
+If the answer is yes, you're already late, even if the break is years away.
+
+![Timeline from 2026 to 2036 showing four kinds of data recorded by an attacker today, each drawn as a bar as long as the data must stay secret. A dashed vertical line marks an unknown future date when the math breaks. A login session token and monthly invoice data expire before the line and stay safe. Customer contracts and health or identity records are still sensitive after the line, so the part of their bars past the line is red: readable by whoever recorded them.](/blog/ai-found-cracks-in-internet-encryption-post-quantum/harvest-now-decrypt-later.svg)
+*The break date is unknown. How long your data must stay secret isn't, and that's the part you control.*
+
+A session cookie that expires in an hour doesn't care. A signed contract, a health record, an offsite database backup, or the private messages in your support inbox might need to stay private for ten years or more. Protect those first.
+
+---
+
+## The Good News: Half of It Is Probably Done Already
+
+You can check this yourself. With OpenSSL 3.5 or newer (`openssl version` tells you), run this against any website:
+
+```bash
+# Which key exchange did we agree on, and which signature proved the server's identity?
+openssl s_client -connect cloudflare.com:443 -servername cloudflare.com </dev/null 2>/dev/null \
+  | grep -E "Negotiated TLS1.3 group|Peer signature type"
+```
+
+When I ran it on 11 December 2026, it printed:
+
+```text
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+```
+
+Those two lines tell the whole story in miniature:
+
+- **`X25519MLKEM768`**: the key exchange is **already post-quantum**. It's a hybrid: classic X25519 and ML-KEM run together, so the connection stays safe as long as either one holds. Chrome, Firefox and the big CDNs have made this the default over the last two years, so traffic recorded on that hop is protected.
+- **`ecdsa_secp256r1_sha256`**: the identity proof is still **classic ECDSA on P-256** (secp256r1 is another name for P-256). Signatures haven't moved. When I printed that site's certificate chain, the intermediate CA key was P-256 too, which is exactly the kind of key Chrome says it will stop trusting in March 2027.
+
+You'll find the same pattern almost everywhere: **the lock on the front door got upgraded, but the ID cards didn't.** And the further you get from the browser (your origin servers, service-to-service calls, database connections), the less likely it is that even the lock was upgraded.
+
+![Two panels. Left panel, keeping traffic secret with key exchange: browser to CDN or edge is marked ON because hybrid ML-KEM is on by default in major browsers; edge to your origin, service to service and app to database, and SSH into servers are marked CHECK because they depend on your library and server versions. Right panel, proving who is talking with signatures: TLS certificates, login tokens such as JWTs, and code and package signing are marked CLASSIC because they still use RSA or ECDSA P-256; post-quantum certificates are marked NOT YET because they are standardized but not deployed on the public web.](/blog/ai-found-cracks-in-internet-encryption-post-quantum/where-post-quantum-protects-you.svg)
+*Key exchange is mostly handled at the edge. Everything behind it, and every signature, is your job.*
+
+---
+
+## Your Checklist for This Week
+
+None of this needs a big project to get started. Each step is small.
+
+### 1. Find where your crypto lives
+
+You can't migrate what you can't see. Start with a rough inventory. A plain grep gets you surprisingly far:
+
+```bash
+# First pass: where does this codebase touch classic public-key crypto?
+grep -rnE "RS256|ES256|ECDSA|secp256r1|prime256v1|P-256|generate_private_key" \
+  --include='*.py' --include='*.ts' --include='*.js' --include='*.go' \
+  --include='*.java' --include='*.yaml' --include='*.yml' --include='*.tf' .
+```
+
+Put what you find in a simple table with four columns: *where it is, which algorithm, what it protects, how long that data must stay secret*. The last column decides the order you work in.
+
+Look closely at **login tokens (JWTs)**. `ES256` means ECDSA on P-256 and `RS256` means RSA. If your session tokens are signed with either, that's a signing key for your list.
+
+### 2. Check every TLS hop, not just the public one
+
+Run the `s_client` command above against your own endpoints, including the internal ones: API gateways, service-mesh sidecars, database proxies. If you see a group without `MLKEM` in it, that hop is still classic.
+
+Upgrading the runtime is often the whole fix. OpenSSL 3.5+ and Go 1.24+ enable hybrid post-quantum key exchange by default. For other languages and appliances, search the release notes for `X25519MLKEM768`.
+
+### 3. Check your certificate chain before March 2027
+
+This prints the key type of every certificate a server sends:
+
+```bash
+openssl s_client -connect yourdomain.com:443 -servername yourdomain.com -showcerts </dev/null 2>/dev/null \
+  | awk '/BEGIN CERT/,/END CERT/' \
+  | csplit -s -z -f cert- - '/-----BEGIN CERTIFICATE-----/' '{*}'
+for c in cert-*; do openssl x509 -in "$c" -noout -subject -text | grep -E "subject=|NIST CURVE|Public-Key:"; done
+```
+
+If you see `P-256` on an intermediate or root certificate, ask your certificate provider which chain they'll serve after March 2027. Most providers will rotate for you. Where this bites is anything that hardcodes a chain: pinned certificates, old mobile apps, IoT devices nobody remembers deploying.
+
+### 4. Upgrade SSH. It's one line.
+
+```bash
+ssh -Q kex | grep mlkem
+# mlkem768x25519-sha256    <- this side supports post-quantum key exchange
+```
+
+OpenSSH 10 prefers that hybrid by default, and OpenSSH 9 already defaulted to a different post-quantum hybrid (`sntrup761x25519`). If an old server shows neither, upgrading OpenSSH is the fix.
+
+### 5. Make the algorithm a setting, not a rewrite
+
+The real lesson of this week isn't "switch to algorithm X." It's that the algorithms you rely on will keep changing, and faster now that AI is examining the math too. Code that hardcodes `"ES256"` in twelve places will hurt twice. Code that reads it from one place won't:
+
+```python
+# crypto_policy.py: the one file to change when the guidance changes again
+import os
+
+# What we sign new tokens with. Changing algorithms becomes a config change.
+SIGNING_ALG = os.environ.get("TOKEN_SIGNING_ALG", "ES256")
+
+# What we still accept. During a rotation, list the old and the new one,
+# then remove the old one once every live token has expired.
+ACCEPTED_ALGS = set(os.environ.get("TOKEN_ACCEPTED_ALGS", "ES256").split(","))
+
+def check_alg(alg: str) -> str:
+    if alg not in ACCEPTED_ALGS:
+        raise ValueError(f"Token signed with {alg!r}, which is not on the accepted list")
+    return alg
+```
+
+Do the same for keys: publish both the old and new public keys (your JWKS endpoint, for example), sign with the new one, and drop the old one when nothing depends on it anymore. That overlap window is what turns a frightening migration into a routine one.
+
+### 6. Protect long-lived secrets first
+
+Go back to the last column of your inventory and work in this order:
+
+1. **Data that crosses a network and must stay secret for years**: replication links, offsite backups, partner integrations.
+2. **Long-lived signing keys**: code signing, firmware, document signatures.
+3. **Everything else**, folded into your normal upgrade cycle.
+
+---
+
+## What Not to Do
+
+- **Don't rip everything out this month.** Hybrid key exchange exists so you can add post-quantum protection without betting everything on brand-new math. Use it.
+- **Don't switch public-facing certificates to post-quantum-only yet.** Browsers and other clients don't broadly accept post-quantum certificates on the public web today. Take inventory and make your code flexible now, then switch when your clients can follow.
+- **Don't trust a "quantum-safe" label without algorithm names.** If a vendor can't tell you "ML-KEM-768" or "ML-DSA-65", you're paying for a sticker.
+- **Don't write your own crypto.** That's always been true, and it's more true now that models are apparently better at finding the holes than we are at not making them.
+
+---
+
+## Key Takeaways
+
+- On 5 December 2026, OpenAI and Anthropic confirmed that their models found weaknesses in some internet cryptography. They didn't name the algorithm, and they say there's no immediate threat to the public.
+- The deadlines moved anyway: NSA guidance moves away from P-256, Chrome stops trusting P-256 CA keys on 15 March 2027, and Microsoft plans to remove P-256 roots in February 2027.
+- Encryption does two jobs. Key exchange is already post-quantum at most browser-facing edges (`X25519MLKEM768`). Signatures and certificates mostly aren't.
+- Because of "harvest now, decrypt later", data with a long shelf life is at risk today even if the break is years away.
+- This week: inventory your crypto (JWTs included), test every TLS hop, check your certificate chain, upgrade SSH, and make algorithms a config setting.
+
+---
+
+## Related Posts
+
+- [AI Security & Sovereignty: The Gap Nobody Has Actually Closed](/blog/ai-security-sovereignty): who controls where your data is processed, the other half of "who can read it."
+- [Two Leaks in Five Days: What Anthropic's Worst Week Tells Us About AI Lab OpSec](/blog/claude-mythos-leak): the earlier signal that frontier models had become a cybersecurity story.
+- [Cloud 3.0, Explained: What "Sovereign Cloud" Actually Means for Your Stack](/blog/cloud-3-0-sovereign-cloud-explained): where your data lives and who can reach it.
+- [Your Coding Agent Is the New Insider Threat](/blog/your-coding-agent-is-the-new-insider-threat): the other security story from the same week.
+
+---
+
+*The math didn't change this week. Our estimate of how long it will last did, and the machines that changed it won't stop looking.*
